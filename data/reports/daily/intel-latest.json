@@ -1,28 +1,24 @@
 {
-  "generated": "2026-11-28T12:36:35.858539+00:00",
+  "generated": "2026-11-29T12:06:34.792251+00:00",
   "active_version_from_snapshot": 40,
-  "source_report": "data/reports/daily/2026-11-28.json",
-  "source_report_generated": "2026-11-28T12:23:18",
-  "leaderboard_fetched_at": "2026-11-28T10:16:05.309507+00:00",
-  "corpus_games": 291831,
-  "latest_game_at": "2026-11-28T10:16:06.929916262+00:00",
+  "source_report": "data/reports/daily/2026-11-29.json",
+  "source_report_generated": "2026-11-29T11:59:26",
+  "leaderboard_fetched_at": "2026-11-29T10:13:42.912414+00:00",
+  "corpus_games": 295762,
+  "latest_game_at": "2026-11-29T10:13:13.859240877+00:00",
   "corpus_coverage": {
     "latest": {
-      "ours": "2026-11-28T10:15:29.892743+00:00",
-      "other_only": "2026-11-28T10:16:06.929916+00:00"
+      "ours": "2026-11-29T10:02:38.587602+00:00",
+      "other_only": "2026-11-29T10:13:13.859240+00:00"
     },
     "last_24h": {
-      "ours": 157,
-      "other_only": 3368
+      "ours": 182,
+      "other_only": 3435
     },
     "days": {
-      "2026-11-21": {
-        "ours": 70,
-        "other_only": 1863
-      },
       "2026-11-22": {
-        "ours": 230,
-        "other_only": 3938
+        "ours": 109,
+        "other_only": 1992
       },
       "2026-11-23": {
         "ours": 182,
@@ -45,15 +41,19 @@
         "other_only": 3852
       },
       "2026-11-28": {
-        "ours": 81,
-        "other_only": 1554
+        "ours": 206,
+        "other_only": 3697
+      },
+      "2026-11-29": {
+        "ours": 74,
+        "other_only": 1589
       }
     },
     "other_feed_stale": false,
     "limitation": "Local archive coverage, not API completeness. A stale other-team feed can bias field taxonomy even when our games are current."
   },
-  "taxonomy_previous_report": "2026-11-27T11:52:54",
-  "taxonomy_version_colour_groups": 182,
+  "taxonomy_previous_report": "2026-11-28T12:23:18",
+  "taxonomy_version_colour_groups": 196,
   "dataset": {
     "path": "/home/henrytan/git/iamavirus/data/manifests/arena-latest.json",
     "exists": true,
@@ -116,14 +116,14 @@
     {
       "path": "/home/henrytan/git/iamavirus/data/derived/moves/arena-latest-train.txt",
       "exists": true,
-      "bytes": 28203438,
-      "modified_at": "2026-11-27T12:01:38.300000+00:00"
+      "bytes": 28183144,
+      "modified_at": "2026-11-28T12:37:00.560000+00:00"
     },
     {
       "path": "/home/henrytan/git/iamavirus/data/derived/moves/arena-latest-test.txt",
       "exists": true,
-      "bytes": 4977592,
-      "modified_at": "2026-11-27T12:01:39.330000+00:00"
+      "bytes": 4962261,
+      "modified_at": "2026-11-28T12:37:01.510000+00:00"
     }
   ],
   "working_model": {
@@ -168,6 +168,809 @@
     "decisions": 1379
   },
   "rolling_loss_index": [
+    {
+      "id": "j9l565nb",
+      "created_at": "2026-11-29T09:57:05.096199060+00:00",
+      "opponent": "duck",
+      "opponent_version": 18,
+      "our_version": 40,
+      "side": "black",
+      "plies": 80,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=j9l565nb"
+    },
+    {
+      "id": "x50jayxm",
+      "created_at": "2026-11-29T09:56:36.237225461+00:00",
+      "opponent": "Gravel Road",
+      "opponent_version": 18,
+      "our_version": 40,
+      "side": "white",
+      "plies": 107,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=x50jayxm"
+    },
+    {
+      "id": "kuu07xhr",
+      "created_at": "2026-11-29T09:41:38.543650453+00:00",
+      "opponent": "Resting Bishop Faces",
+      "opponent_version": 13,
+      "our_version": 40,
+      "side": "white",
+      "plies": 79,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=kuu07xhr"
+    },
+    {
+      "id": "lwfmupdj",
+      "created_at": "2026-11-29T09:22:24.189899096+00:00",
+      "opponent": "Knight Vision",
+      "opponent_version": 37,
+      "our_version": 40,
+      "side": "white",
+      "plies": 89,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=lwfmupdj"
+    },
+    {
+      "id": "tzv7uz18",
+      "created_at": "2026-11-29T09:22:10.670862604+00:00",
+      "opponent": "Knight Vision",
+      "opponent_version": 37,
+      "our_version": 40,
+      "side": "black",
+      "plies": 86,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=tzv7uz18"
+    },
+    {
+      "id": "suf6usgm",
+      "created_at": "2026-11-29T09:13:35.006997618+00:00",
+      "opponent": "HYPOTHERMIA",
+      "opponent_version": 21,
+      "our_version": 40,
+      "side": "black",
+      "plies": 110,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=suf6usgm"
+    },
+    {
+      "id": "ln97ups5",
+      "created_at": "2026-11-29T06:19:16.099759168+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "black",
+      "plies": 92,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ln97ups5"
+    },
+    {
+      "id": "v06g4wd2",
+      "created_at": "2026-11-29T06:17:45.349316358+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "white",
+      "plies": 59,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=v06g4wd2"
+    },
+    {
+      "id": "a279v9dl",
+      "created_at": "2026-11-29T05:58:33.129757275+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "black",
+      "plies": 118,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=a279v9dl"
+    },
+    {
+      "id": "v8tug296",
+      "created_at": "2026-11-29T05:39:02.649863680+00:00",
+      "opponent": "Cross-Registered Players",
+      "opponent_version": 2,
+      "our_version": 40,
+      "side": "black",
+      "plies": 90,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=v8tug296"
+    },
+    {
+      "id": "l8zsyu5m",
+      "created_at": "2026-11-29T05:10:54.367521855+00:00",
+      "opponent": "duck",
+      "opponent_version": 18,
+      "our_version": 40,
+      "side": "black",
+      "plies": 98,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=l8zsyu5m"
+    },
+    {
+      "id": "ottrqqjg",
+      "created_at": "2026-11-29T05:10:00.420780018+00:00",
+      "opponent": "duck",
+      "opponent_version": 18,
+      "our_version": 40,
+      "side": "white",
+      "plies": 81,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ottrqqjg"
+    },
+    {
+      "id": "wctmnfzm",
+      "created_at": "2026-11-29T03:19:45.896437709+00:00",
+      "opponent": "HYPOTHERMIA",
+      "opponent_version": 21,
+      "our_version": 40,
+      "side": "white",
+      "plies": 103,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=wctmnfzm"
+    },
+    {
+      "id": "9jyw2ts4",
+      "created_at": "2026-11-29T03:08:36.716992435+00:00",
+      "opponent": "Decent Chess Bot",
+      "opponent_version": 7,
+      "our_version": 40,
+      "side": "black",
+      "plies": 108,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=9jyw2ts4"
+    },
+    {
+      "id": "ym0rslq0",
+      "created_at": "2026-11-29T02:50:29.427679051+00:00",
+      "opponent": "Farsight",
+      "opponent_version": 46,
+      "our_version": 40,
+      "side": "black",
+      "plies": 76,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ym0rslq0"
+    },
+    {
+      "id": "0g6eqe92",
+      "created_at": "2026-11-29T02:37:11.796223102+00:00",
+      "opponent": "fog remover",
+      "opponent_version": 5,
+      "our_version": 40,
+      "side": "black",
+      "plies": 36,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=0g6eqe92"
+    },
+    {
+      "id": "sf1ebw3k",
+      "created_at": "2026-11-29T01:34:05.151125154+00:00",
+      "opponent": "Cross-Registered Players",
+      "opponent_version": 2,
+      "our_version": 40,
+      "side": "black",
+      "plies": 80,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=sf1ebw3k"
+    },
+    {
+      "id": "hzduy1ng",
+      "created_at": "2026-11-29T01:31:48.045087287+00:00",
+      "opponent": "Magnus Monte Carlsen",
+      "opponent_version": 5,
+      "our_version": 40,
+      "side": "black",
+      "plies": 86,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=hzduy1ng"
+    },
+    {
+      "id": "px175v88",
+      "created_at": "2026-11-29T01:30:56.387675872+00:00",
+      "opponent": "Magnus Monte Carlsen",
+      "opponent_version": 5,
+      "our_version": 40,
+      "side": "white",
+      "plies": 79,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=px175v88"
+    },
+    {
+      "id": "kcifpo0c",
+      "created_at": "2026-11-29T01:16:24.304093681+00:00",
+      "opponent": "HYPOTHERMIA",
+      "opponent_version": 21,
+      "our_version": 40,
+      "side": "black",
+      "plies": 78,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=kcifpo0c"
+    },
+    {
+      "id": "vcd8c51j",
+      "created_at": "2026-11-29T00:40:16.231104668+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 9,
+      "our_version": 40,
+      "side": "black",
+      "plies": 40,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=vcd8c51j"
+    },
+    {
+      "id": "h55wbtr3",
+      "created_at": "2026-11-29T00:28:04.924223767+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 9,
+      "our_version": 40,
+      "side": "white",
+      "plies": 143,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=h55wbtr3"
+    },
+    {
+      "id": "pyxn5rxh",
+      "created_at": "2026-11-29T00:26:49.078693985+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 9,
+      "our_version": 40,
+      "side": "black",
+      "plies": 104,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=pyxn5rxh"
+    },
+    {
+      "id": "a9d01w1z",
+      "created_at": "2026-11-29T00:11:28.777218729+00:00",
+      "opponent": "HYPOTHERMIA",
+      "opponent_version": 21,
+      "our_version": 40,
+      "side": "black",
+      "plies": 78,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=a9d01w1z"
+    },
+    {
+      "id": "qqf31l8e",
+      "created_at": "2026-11-28T23:57:34.740056891+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 9,
+      "our_version": 40,
+      "side": "white",
+      "plies": 127,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=qqf31l8e"
+    },
+    {
+      "id": "aichq7ft",
+      "created_at": "2026-11-28T23:54:51.748448371+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 9,
+      "our_version": 40,
+      "side": "black",
+      "plies": 76,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=aichq7ft"
+    },
+    {
+      "id": "bbckwiay",
+      "created_at": "2026-11-28T23:50:39.680205997+00:00",
+      "opponent": "Decent Chess Bot",
+      "opponent_version": 7,
+      "our_version": 40,
+      "side": "black",
+      "plies": 96,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=bbckwiay"
+    },
+    {
+      "id": "1wdci618",
+      "created_at": "2026-11-28T23:31:18.850567077+00:00",
+      "opponent": "Knight Vision",
+      "opponent_version": 37,
+      "our_version": 40,
+      "side": "black",
+      "plies": 110,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=1wdci618"
+    },
+    {
+      "id": "z9xa4r7r",
+      "created_at": "2026-11-28T23:29:37.252905188+00:00",
+      "opponent": "Knight Vision",
+      "opponent_version": 37,
+      "our_version": 40,
+      "side": "white",
+      "plies": 51,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=z9xa4r7r"
+    },
+    {
+      "id": "9gwyapbo",
+      "created_at": "2026-11-28T22:36:54.337173645+00:00",
+      "opponent": "sillygeese",
+      "opponent_version": 16,
+      "our_version": 40,
+      "side": "white",
+      "plies": 107,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=9gwyapbo"
+    },
+    {
+      "id": "zcpsum5d",
+      "created_at": "2026-11-28T22:35:52.074340049+00:00",
+      "opponent": "sillygeese",
+      "opponent_version": 16,
+      "our_version": 40,
+      "side": "black",
+      "plies": 94,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=zcpsum5d"
+    },
+    {
+      "id": "l7csidma",
+      "created_at": "2026-11-28T22:24:07.275062644+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 9,
+      "our_version": 40,
+      "side": "white",
+      "plies": 73,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=l7csidma"
+    },
+    {
+      "id": "hj55m2b8",
+      "created_at": "2026-11-28T21:56:28.113262594+00:00",
+      "opponent": "Foggy Fischer",
+      "opponent_version": 13,
+      "our_version": 40,
+      "side": "white",
+      "plies": 97,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=hj55m2b8"
+    },
+    {
+      "id": "msdqar66",
+      "created_at": "2026-11-28T21:39:48.969956923+00:00",
+      "opponent": "Gravel Road",
+      "opponent_version": 18,
+      "our_version": 40,
+      "side": "white",
+      "plies": 121,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=msdqar66"
+    },
+    {
+      "id": "2tx4ztql",
+      "created_at": "2026-11-28T20:16:33.345766553+00:00",
+      "opponent": "Preface",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "black",
+      "plies": 104,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=2tx4ztql"
+    },
+    {
+      "id": "30qltwp1",
+      "created_at": "2026-11-28T20:16:29.202396367+00:00",
+      "opponent": "Preface",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "white",
+      "plies": 125,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=30qltwp1"
+    },
+    {
+      "id": "03mpbe9w",
+      "created_at": "2026-11-28T20:14:00.721740393+00:00",
+      "opponent": "Cranberry Lemon",
+      "opponent_version": 14,
+      "our_version": 40,
+      "side": "black",
+      "plies": 130,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=03mpbe9w"
+    },
+    {
+      "id": "apypz1v4",
+      "created_at": "2026-11-28T19:44:24.234486609+00:00",
+      "opponent": "Sausage",
+      "opponent_version": 2,
+      "our_version": 40,
+      "side": "black",
+      "plies": 82,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=apypz1v4"
+    },
+    {
+      "id": "4vju0483",
+      "created_at": "2026-11-28T19:39:00.195447650+00:00",
+      "opponent": "minseok and friends",
+      "opponent_version": 3,
+      "our_version": 40,
+      "side": "black",
+      "plies": 104,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=4vju0483"
+    },
+    {
+      "id": "ucpe9j8p",
+      "created_at": "2026-11-28T19:33:26.949286348+00:00",
+      "opponent": "Farsight",
+      "opponent_version": 46,
+      "our_version": 40,
+      "side": "white",
+      "plies": 117,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ucpe9j8p"
+    },
+    {
+      "id": "re6zgxad",
+      "created_at": "2026-11-28T19:30:34.414884994+00:00",
+      "opponent": "Farsight",
+      "opponent_version": 46,
+      "our_version": 40,
+      "side": "black",
+      "plies": 72,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=re6zgxad"
+    },
+    {
+      "id": "48l6aokf",
+      "created_at": "2026-11-28T18:34:46.962343853+00:00",
+      "opponent": "frog",
+      "opponent_version": 4,
+      "our_version": 40,
+      "side": "white",
+      "plies": 215,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=48l6aokf"
+    },
+    {
+      "id": "iw9el1jo",
+      "created_at": "2026-11-28T18:10:13.192450131+00:00",
+      "opponent": "Cranberry Lemon",
+      "opponent_version": 14,
+      "our_version": 40,
+      "side": "black",
+      "plies": 310,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=iw9el1jo"
+    },
+    {
+      "id": "32gltzrd",
+      "created_at": "2026-11-28T17:45:03.474579457+00:00",
+      "opponent": "Women in STEM",
+      "opponent_version": 8,
+      "our_version": 40,
+      "side": "black",
+      "plies": 88,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=32gltzrd"
+    },
+    {
+      "id": "tdu3t5f7",
+      "created_at": "2026-11-28T17:35:47.641664979+00:00",
+      "opponent": "Cranberry Lemon",
+      "opponent_version": 14,
+      "our_version": 40,
+      "side": "black",
+      "plies": 112,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=tdu3t5f7"
+    },
+    {
+      "id": "clefome1",
+      "created_at": "2026-11-28T16:17:51.796065381+00:00",
+      "opponent": "frog",
+      "opponent_version": 4,
+      "our_version": 40,
+      "side": "white",
+      "plies": 59,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=clefome1"
+    },
+    {
+      "id": "sj6jfrbx",
+      "created_at": "2026-11-28T16:15:33.900432504+00:00",
+      "opponent": "Mu1tip13 @g3nt$",
+      "opponent_version": 6,
+      "our_version": 40,
+      "side": "black",
+      "plies": 108,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=sj6jfrbx"
+    },
+    {
+      "id": "tj26h70g",
+      "created_at": "2026-11-28T15:34:46.960293650+00:00",
+      "opponent": "Preface",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "black",
+      "plies": 54,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=tj26h70g"
+    },
+    {
+      "id": "xytwjszz",
+      "created_at": "2026-11-28T15:11:02.283034793+00:00",
+      "opponent": "duck",
+      "opponent_version": 16,
+      "our_version": 40,
+      "side": "black",
+      "plies": 64,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=xytwjszz"
+    },
+    {
+      "id": "5xu31835",
+      "created_at": "2026-11-28T14:29:44.383646848+00:00",
+      "opponent": "Cranberry Lemon",
+      "opponent_version": 14,
+      "our_version": 40,
+      "side": "white",
+      "plies": 63,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=5xu31835"
+    },
+    {
+      "id": "qpu5ev7x",
+      "created_at": "2026-11-28T13:50:22.144836467+00:00",
+      "opponent": "IGM",
+      "opponent_version": 4,
+      "our_version": 40,
+      "side": "black",
+      "plies": 76,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=qpu5ev7x"
+    },
+    {
+      "id": "hm2sdgsm",
+      "created_at": "2026-11-28T13:49:21.575481126+00:00",
+      "opponent": "IGM",
+      "opponent_version": 4,
+      "our_version": 40,
+      "side": "white",
+      "plies": 57,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=hm2sdgsm"
+    },
+    {
+      "id": "ct2dt4my",
+      "created_at": "2026-11-28T13:35:50.674672267+00:00",
+      "opponent": "Resting Bishop Faces",
+      "opponent_version": 13,
+      "our_version": 40,
+      "side": "black",
+      "plies": 56,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ct2dt4my"
+    },
+    {
+      "id": "pv4tpdu1",
+      "created_at": "2026-11-28T13:33:11.801715425+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 8,
+      "our_version": 40,
+      "side": "black",
+      "plies": 90,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=pv4tpdu1"
+    },
+    {
+      "id": "vj6chz4o",
+      "created_at": "2026-11-28T13:26:53.026099764+00:00",
+      "opponent": "Greek Gift",
+      "opponent_version": 35,
+      "our_version": 40,
+      "side": "white",
+      "plies": 109,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=vj6chz4o"
+    },
+    {
+      "id": "pa6xboox",
+      "created_at": "2026-11-28T13:24:47.475064606+00:00",
+      "opponent": "Greek Gift",
+      "opponent_version": 35,
+      "our_version": 40,
+      "side": "black",
+      "plies": 72,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=pa6xboox"
+    },
+    {
+      "id": "zq1okr29",
+      "created_at": "2026-11-28T12:48:03.281677823+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 8,
+      "our_version": 40,
+      "side": "white",
+      "plies": 97,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=zq1okr29"
+    },
+    {
+      "id": "rwgjue64",
+      "created_at": "2026-11-28T12:46:20.470481001+00:00",
+      "opponent": "Fogitos",
+      "opponent_version": 8,
+      "our_version": 40,
+      "side": "black",
+      "plies": 50,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=rwgjue64"
+    },
+    {
+      "id": "00dpij37",
+      "created_at": "2026-11-28T12:34:29.433046989+00:00",
+      "opponent": "duck",
+      "opponent_version": 16,
+      "our_version": 40,
+      "side": "black",
+      "plies": 94,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=00dpij37"
+    },
+    {
+      "id": "5sibum8g",
+      "created_at": "2026-11-28T12:29:59.920164141+00:00",
+      "opponent": "Next",
+      "opponent_version": 10,
+      "our_version": 40,
+      "side": "white",
+      "plies": 155,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=5sibum8g"
+    },
+    {
+      "id": "z7dkaf0g",
+      "created_at": "2026-11-28T12:26:08.135540283+00:00",
+      "opponent": "Tiger",
+      "opponent_version": 11,
+      "our_version": 40,
+      "side": "white",
+      "plies": 119,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=z7dkaf0g"
+    },
+    {
+      "id": "jbwyeawn",
+      "created_at": "2026-11-28T12:23:39.596830298+00:00",
+      "opponent": "Tiger",
+      "opponent_version": 11,
+      "our_version": 40,
+      "side": "black",
+      "plies": 58,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=jbwyeawn"
+    },
+    {
+      "id": "wc4v4kv7",
+      "created_at": "2026-11-28T11:38:32.552661906+00:00",
+      "opponent": "Greek Gift",
+      "opponent_version": 35,
+      "our_version": 40,
+      "side": "black",
+      "plies": 110,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=wc4v4kv7"
+    },
+    {
+      "id": "p69dfx09",
+      "created_at": "2026-11-28T11:34:38.004177306+00:00",
+      "opponent": "Greek Gift",
+      "opponent_version": 35,
+      "our_version": 40,
+      "side": "white",
+      "plies": 59,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=p69dfx09"
+    },
+    {
+      "id": "bbrhj6of",
+      "created_at": "2026-11-28T11:33:46.153120353+00:00",
+      "opponent": "multiagents in a bar",
+      "opponent_version": 3,
+      "our_version": 40,
+      "side": "white",
+      "plies": 61,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=bbrhj6of"
+    },
+    {
+      "id": "4se21j90",
+      "created_at": "2026-11-28T11:24:33.882646168+00:00",
+      "opponent": "In Pawn Sight",
+      "opponent_version": 14,
+      "our_version": 40,
+      "side": "white",
+      "plies": 113,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=4se21j90"
+    },
+    {
+      "id": "43tsokdo",
+      "created_at": "2026-11-28T11:24:22.972832429+00:00",
+      "opponent": "Greek Gift",
+      "opponent_version": 35,
+      "our_version": 40,
+      "side": "black",
+      "plies": 64,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=43tsokdo"
+    },
+    {
+      "id": "pvzskypw",
+      "created_at": "2026-11-28T11:24:09.500605437+00:00",
+      "opponent": "Greek Gift",
+      "opponent_version": 35,
+      "our_version": 40,
+      "side": "white",
+      "plies": 59,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=pvzskypw"
+    },
+    {
+      "id": "3ty72ge1",
+      "created_at": "2026-11-28T11:21:20.484071911+00:00",
+      "opponent": "In Pawn Sight",
+      "opponent_version": 14,
+      "our_version": 40,
+      "side": "black",
+      "plies": 50,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=3ty72ge1"
+    },
+    {
+      "id": "ma78w8uo",
+      "created_at": "2026-11-28T10:57:53.652319470+00:00",
+      "opponent": "Magnus Monte Carlsen",
+      "opponent_version": 4,
+      "our_version": 40,
+      "side": "black",
+      "plies": 66,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ma78w8uo"
+    },
+    {
+      "id": "mikfm9ho",
+      "created_at": "2026-11-28T10:43:17.701440093+00:00",
+      "opponent": "frog",
+      "opponent_version": 4,
+      "our_version": 40,
+      "side": "black",
+      "plies": 368,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=mikfm9ho"
+    },
+    {
+      "id": "reodfhvk",
+      "created_at": "2026-11-28T10:18:03.718833442+00:00",
+      "opponent": "sillygeese",
+      "opponent_version": 21,
+      "our_version": 40,
+      "side": "white",
+      "plies": 101,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=reodfhvk"
+    },
+    {
+      "id": "vmwsze08",
+      "created_at": "2026-11-28T10:16:27.721564431+00:00",
+      "opponent": "Strongly Invisible",
+      "opponent_version": 42,
+      "our_version": 40,
+      "side": "black",
+      "plies": 144,
+      "reason": "King capturable",
+      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=vmwsze08"
+    },
     {
       "id": "8qkr8jzx",
       "created_at": "2026-11-28T10:15:29.892743737+00:00",
@@ -321,17 +1124,6 @@
       "plies": 143,
       "reason": "King capturable",
       "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=3yr0ng3m"
-    },
-    {
-      "id": "0w3ajrma",
-      "created_at": "2026-11-28T06:38:26.652971935+00:00",
-      "opponent": "Cranberry Lemon",
-      "opponent_version": 14,
-      "our_version": 40,
-      "side": "black",
-      "plies": 88,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=0w3ajrma"
     },
     {
       "id": "pvt9n4ed",
@@ -3467,226 +4259,6 @@
       "plies": 116,
       "reason": "King capturable",
       "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=rig5pv3v"
-    },
-    {
-      "id": "g9sk7e18",
-      "created_at": "2026-11-22T09:28:33.539726556+00:00",
-      "opponent": "TUM",
-      "opponent_version": 10,
-      "our_version": 38,
-      "side": "black",
-      "plies": 102,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=g9sk7e18"
-    },
-    {
-      "id": "h3wza8ne",
-      "created_at": "2026-11-22T08:31:58.481372975+00:00",
-      "opponent": "duck",
-      "opponent_version": 14,
-      "our_version": 38,
-      "side": "white",
-      "plies": 51,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=h3wza8ne"
-    },
-    {
-      "id": "oylk9q9o",
-      "created_at": "2026-11-22T06:36:09.524658820+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 10,
-      "our_version": 38,
-      "side": "white",
-      "plies": 85,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=oylk9q9o"
-    },
-    {
-      "id": "v0id9pz4",
-      "created_at": "2026-11-22T06:35:51.035081002+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 10,
-      "our_version": 38,
-      "side": "black",
-      "plies": 84,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=v0id9pz4"
-    },
-    {
-      "id": "qcvy7dgt",
-      "created_at": "2026-11-22T04:03:15.987832119+00:00",
-      "opponent": "RATIRL",
-      "opponent_version": 2,
-      "our_version": 38,
-      "side": "black",
-      "plies": 36,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=qcvy7dgt"
-    },
-    {
-      "id": "7mh2kekf",
-      "created_at": "2026-11-22T02:59:33.087270314+00:00",
-      "opponent": "Next",
-      "opponent_version": 11,
-      "our_version": 38,
-      "side": "white",
-      "plies": 91,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=7mh2kekf"
-    },
-    {
-      "id": "3cz64193",
-      "created_at": "2026-11-22T01:54:10.084245788+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 10,
-      "our_version": 38,
-      "side": "black",
-      "plies": 84,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=3cz64193"
-    },
-    {
-      "id": "9yoks2ap",
-      "created_at": "2026-11-22T01:52:16.475820931+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 10,
-      "our_version": 38,
-      "side": "white",
-      "plies": 67,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=9yoks2ap"
-    },
-    {
-      "id": "zke6kpfa",
-      "created_at": "2026-11-22T00:24:43.458458207+00:00",
-      "opponent": "Cranberry Lemon",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "black",
-      "plies": 110,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=zke6kpfa"
-    },
-    {
-      "id": "pm9gjdqi",
-      "created_at": "2026-11-21T23:15:00.469995043+00:00",
-      "opponent": "frog",
-      "opponent_version": 3,
-      "our_version": 38,
-      "side": "white",
-      "plies": 63,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=pm9gjdqi"
-    },
-    {
-      "id": "a0zwi2wc",
-      "created_at": "2026-11-21T22:37:41.566334854+00:00",
-      "opponent": "Unicorns",
-      "opponent_version": 4,
-      "our_version": 38,
-      "side": "white",
-      "plies": 167,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=a0zwi2wc"
-    },
-    {
-      "id": "1oezoea5",
-      "created_at": "2026-11-21T22:04:00.392200802+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 10,
-      "our_version": 38,
-      "side": "white",
-      "plies": 107,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=1oezoea5"
-    },
-    {
-      "id": "enh8mbks",
-      "created_at": "2026-11-21T21:27:40.486784485+00:00",
-      "opponent": "Cranberry Lemon",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "black",
-      "plies": 104,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=enh8mbks"
-    },
-    {
-      "id": "1hlsj36q",
-      "created_at": "2026-11-21T21:25:51.023880247+00:00",
-      "opponent": "Cranberry Lemon",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "white",
-      "plies": 75,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=1hlsj36q"
-    },
-    {
-      "id": "sig7i3t8",
-      "created_at": "2026-11-21T19:21:05.694416921+00:00",
-      "opponent": "frog",
-      "opponent_version": 3,
-      "our_version": 38,
-      "side": "black",
-      "plies": 52,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=sig7i3t8"
-    },
-    {
-      "id": "ieq30nhg",
-      "created_at": "2026-11-21T18:19:58.728174718+00:00",
-      "opponent": "Resting Bishop Faces",
-      "opponent_version": 8,
-      "our_version": 38,
-      "side": "black",
-      "plies": 82,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=ieq30nhg"
-    },
-    {
-      "id": "28fv4u1y",
-      "created_at": "2026-11-21T18:14:44.530778500+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "white",
-      "plies": 93,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=28fv4u1y"
-    },
-    {
-      "id": "qbvy3qgl",
-      "created_at": "2026-11-21T18:13:21.553754642+00:00",
-      "opponent": "Foggy Fischer",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "black",
-      "plies": 86,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=qbvy3qgl"
-    },
-    {
-      "id": "x4dx5umj",
-      "created_at": "2026-11-21T13:09:04.860876353+00:00",
-      "opponent": "Preface",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "black",
-      "plies": 78,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=x4dx5umj"
-    },
-    {
-      "id": "kapjoj1a",
-      "created_at": "2026-11-21T12:39:04.898252271+00:00",
-      "opponent": "Cranberry Lemon",
-      "opponent_version": 9,
-      "our_version": 38,
-      "side": "black",
-      "plies": 74,
-      "reason": "King capturable",
-      "arena_url": "https://www.mit.edu/~6.7980/fow/?tab=arena&game=kapjoj1a"
     }
   ],
   "policy": {
