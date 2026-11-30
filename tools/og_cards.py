@@ -24,6 +24,7 @@ SUBTITLES = {
     "index": "v38 final · 2,588 games · 0.554 · 21 Nov 2026",
     "status-20261120": "Deployed, retired, rejected: every component and experiment",
     "timeline": "Every arena version, what changed, and what happened",
+    "paper": "A Fog of War chess engine built and measured in a live arena",
     "root": "Fog of War chess bot · Obscuro-style search in C · arena v38",
 }
 TITLES = {
