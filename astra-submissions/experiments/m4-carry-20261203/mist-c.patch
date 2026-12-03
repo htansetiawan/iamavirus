@@ -1,0 +1,719 @@
+From d54c6f6d38caffd67799ee17361185468446328c Mon Sep 17 00:00:00 2001
+From: henrytan <henrytan@mit.edu>
+Date: Tue, 1 Dec 2026 18:12:12 -0800
+Subject: [PATCH 1/5] M4: add optional uniform replenishment of carried search
+ roots
+
+---
+ src/m4sample.c         | 42 ++++++++++++++++++++++
+ src/m4sample.h         | 14 ++++++++
+ src/m4search.c         | 30 ++++++++++------
+ tests/test_m4_sample.c | 81 ++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 156 insertions(+), 11 deletions(-)
+
+diff --git a/src/m4sample.c b/src/m4sample.c
+index d352778..150051d 100644
+--- a/src/m4sample.c
++++ b/src/m4sample.c
+@@ -7,6 +7,48 @@
+ #include <time.h>
+ typedef struct {int index, count;double weight;} Witness;
+ static double seconds(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+1e-9*t.tv_nsec;}
++
++/* Discard the incomplete bucket so every possible index has equal mass. */
++static int uniform_index(uint64_t *rng, int count) {
++    uint64_t bound = (uint64_t)count, threshold = -bound % bound, value;
++    do { value = m4_random64(rng); } while (value < threshold);
++    return (int)(value % bound);
++}
++
++static int compare_key(const void *a, const void *b) {
++    uint64_t x = *(const uint64_t *)a, y = *(const uint64_t *)b;
++    return (x > y) - (x < y);
++}
++
++int m4_uniform_sample(const Belief *b, int limit, uint64_t *rng,
++                      const uint64_t *excluded, int excluded_count,
++                      double deadline, int *indices) {
++    if (!b || !rng || limit < 0 || excluded_count < 0 || b->count > INT_MAX ||
++        (b->count && !b->items) || (limit && !indices) || (excluded_count && !excluded))
++        return -1;
++    if (!limit || !b->count) return 0;
++    if (deadline > 0 && seconds() >= deadline) return -1;
++
++    /* Visit a random permutation only until enough eligible worlds are found.
++     * A zero slot means the identity, positive slots store index + 1. */
++    int *swaps = calloc(b->count, sizeof(*swaps));
++    if (!swaps) return -1;
++    int kept = 0;
++    for (int left = (int)b->count; left && kept < limit; --left) {
++        if (deadline > 0 && seconds() >= deadline) { kept = -1; break; }
++        int slot = uniform_index(rng, left);
++        int index = swaps[slot] ? swaps[slot] - 1 : slot;
++        swaps[slot] = swaps[left - 1] ? swaps[left - 1] : left;
++        if (excluded_count) {
++            uint64_t key = position_key(&b->items[index]);
++            if (bsearch(&key, excluded, (size_t)excluded_count, sizeof(key), compare_key))
++                continue;
++        }
++        indices[kept++] = index;
++    }
++    free(swaps);
++    return kept;
++}
+ static int by_index(const void *a,const void *b){const Witness *x=a,*y=b;return (x->index>y->index)-(x->index<y->index);}
+ static int by_coverage(const void *a,const void *b){
+     const Witness *x=a,*y=b;
+diff --git a/src/m4sample.h b/src/m4sample.h
+index 92e35ba..1013af6 100644
+--- a/src/m4sample.h
++++ b/src/m4sample.h
+@@ -1,6 +1,20 @@
+ #ifndef MIST_M4SAMPLE_H
+ #define MIST_M4SAMPLE_H
+ #include "belief.h"
++static inline uint64_t m4_random64(uint64_t *state) {
++    uint64_t z = (*state += UINT64_C(0x9e3779b97f4a7c15));
++    z = (z ^ (z >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
++    z = (z ^ (z >> 27)) * UINT64_C(0x94d049bb133111eb);
++    return z ^ (z >> 31);
++}
++
++/* Draw up to limit distinct indices from the retained, position-deduplicated
++ * belief, ignoring posterior weights. excluded holds sorted position keys
++ * already in the search. Returns -1 on failure or absolute monotonic timeout;
++ * discard the whole draw in that case. A zero deadline disables the timeout. */
++int m4_uniform_sample(const Belief *belief, int limit, uint64_t *rng,
++                      const uint64_t *excluded, int excluded_count,
++                      double deadline, int *indices);
+ typedef struct {
+     size_t scanned;
+     int complete, represented_moves, witnesses;
+diff --git a/src/m4search.c b/src/m4search.c
+index 3ccdbb4..a8c9896 100644
+--- a/src/m4search.c
++++ b/src/m4search.c
+@@ -45,6 +45,7 @@ struct M4Search {
+     int reference_valid;
+     M4SF *sf;
+     int workers;
++    int uniform_fresh;
+     double solve_fraction;
+     int min_fresh;
+     int child_alternates;
+@@ -58,11 +59,7 @@ struct M4Search {
+     int trace_groups;
+ };
+ static double now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.tv_sec+1e-9*t.tv_nsec;}
+-static uint64_t random64(uint64_t *s) {
+-    uint64_t z=(*s+=0x9e3779b97f4a7c15ULL);
+-    z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;return z^(z>>31);
+-}
+-static double unit(uint64_t *s){return ((random64(s)>>11)+.5)*(1.0/9007199254740992.0);}
++static double unit(uint64_t *s){return ((m4_random64(s)>>11)+.5)*(1.0/9007199254740992.0);}
+ static uint64_t their_key(const BoardNode *b){return history_mix(b->opponent,b->scope);}
+ static int valid_view(const char *v) {
+     if(!v||strlen(v)!=64)return 0;
+@@ -72,6 +69,9 @@ static int valid_view(const char *v) {
+ M4Search *m4_create(int us) {
+     if(us!=WHITE&&us!=BLACK)return NULL;
+     M4Search *s=calloc(1,sizeof(*s));if(!s)return NULL;
++    const char *draw = getenv("MIST_M4_UNIFORM_FRESH");
++    s->uniform_fresh = draw && !strcmp(draw, "1");
++    if (s->uniform_fresh) fputs("mist: M4 fresh worlds sampled uniformly\n", stderr);
+     kluss_blueprint_init(&s->blueprint);s->us=us;s->next_scope=1;s->snapshot_ply=-1;s->leaf_scale=1;s->solve_fraction=.75;return s;
+ }
+ void m4_free(M4Search *s){if(s){kluss_blueprint_free(&s->blueprint);free(s->board);free(s->trace_alternates);free(s);}}
+@@ -259,7 +259,15 @@ static void heap_down(Sample *h,int n,int k) {
+         if(h[k].priority>=h[a].priority)return;
+         Sample tmp=h[k];h[k]=h[a];h[a]=tmp;k=a;}
+ }
+-static int sample_fresh(const Belief *b,int limit,uint64_t *rng,const uint64_t *excluded,int ne,Sample *heap,double deadline) {
++static int sample_fresh(const Belief *b,int limit,uint64_t *rng,const uint64_t *excluded,int ne,Sample *heap,double deadline,int uniform) {
++    if (uniform) {
++        int *indices = malloc((size_t)limit * sizeof(*indices));
++        if (!indices) return -1;
++        int count = m4_uniform_sample(b, limit, rng, excluded, ne, deadline, indices);
++        for (int i = 0; i < count; ++i) heap[i] = (Sample){indices[i], 0};
++        free(indices);
++        return count;
++    }
+     int count=0;
+     for(size_t i=0;i<b->count;++i) {
+         if((i&1023)==0&&now()>=deadline)return -1; /* never sample only a prefix of P */
+@@ -335,11 +343,11 @@ static int carry(M4Search *s,ChessTree *t,KlussPrepared *p,M4Stats *stats,int ro
+ 
+ static int pick_weight(const double *w,int count,uint64_t *rng) {
+     double mass=0;for(int j=0;j<count;++j)mass+=w[j];
+-    if(!(mass>0))return (int)(random64(rng)%(uint64_t)count);
++    if(!(mass>0))return (int)(m4_random64(rng)%(uint64_t)count);
+     double r=unit(rng)*mass;for(int j=0;j<count;++j){r-=w[j];if(r<=0)return j;}return count-1;
+ }
+ static int pick_leaf(ChessTree *t,const double *x,int slots,const double *w,int explorer) {
+-    Gadget *g=t->gadget;int group=explorer?(int)(random64(&t->rng)%(uint64_t)g->groups):pick_weight(w,g->groups,&t->rng);
++    Gadget *g=t->gadget;int group=explorer?(int)(m4_random64(&t->rng)%(uint64_t)g->groups):pick_weight(w,g->groups,&t->rng);
+     int h=g->group_chance[group];
+     if(t->visit_capacity<slots) {
+         int *v=realloc(t->visits,(size_t)slots*sizeof(int));if(!v){t->failed=1;return -1;}
+@@ -353,10 +361,10 @@ static int pick_leaf(ChessTree *t,const double *x,int slots,const double *w,int
+         else {
+             int o=t->game->is_offset[n->infoset];if(o+n->count>slots)return -1;
+             if(n->player!=explorer)a=pick_weight(x+o,n->count,&t->rng);
+-            else if(random64(&t->rng)&1) {
++            else if(m4_random64(&t->rng)&1) {
+                 int support[256],count=0;
+                 for(int k=0;k<n->count;++k)if(x[o+k]>1e-6)support[count++]=k;
+-                a=count?support[random64(&t->rng)%(uint64_t)count]:0;
++                a=count?support[m4_random64(&t->rng)%(uint64_t)count]:0;
+             } else {
+                 double total=0,best=-INFINITY;
+                 for(int k=0;k<n->count;++k)total+=t->visits[o+k];
+@@ -427,7 +435,7 @@ int m4_decide(M4Search *s,const Belief *b,const M4Params *p,SearchResult *out,M4
+         qsort(excluded,(size_t)ne,sizeof(*excluded),key_compare);
+     }
+     int need=p->samples-stats->carried;if(need<s->min_fresh)need=s->min_fresh;
+-    int random=need>witnesses?sample_fresh(b,need-witnesses,&t.rng,excluded,ne,sample+witnesses,t.deadline):0;
++    int random=need>witnesses?sample_fresh(b,need-witnesses,&t.rng,excluded,ne,sample+witnesses,t.deadline,s->uniform_fresh):0;
+     if(random<0)goto done;
+     int fresh=witnesses+random;
+     qsort(sample,(size_t)fresh,sizeof(*sample),index_compare);
+diff --git a/tests/test_m4_sample.c b/tests/test_m4_sample.c
+index f718126..fa41628 100644
+--- a/tests/test_m4_sample.c
++++ b/tests/test_m4_sample.c
+@@ -1,13 +1,88 @@
++#define _POSIX_C_SOURCE 200809L
+ #include "../src/m4sample.h"
+ #include "../src/m4search.h"
+ #include "../src/eval.h"
+ #include <math.h>
+ #include <assert.h>
+ #include <stdio.h>
++#include <stdlib.h>
+ #include <string.h>
+ 
++static void test_uniform_draw(void) {
++    Position positions[6];
++    uint64_t excluded[2];
++    for (int i = 0; i < 6; ++i) {
++        pos_clear(&positions[i]);
++        pos_put(&positions[i], i, WHITE, KING);
++        pos_put(&positions[i], 56, BLACK, KING);
++    }
++    uint64_t a = position_key(&positions[1]), b = position_key(&positions[4]);
++    excluded[0] = a < b ? a : b;
++    excluded[1] = a < b ? b : a;
++    float logw[] = {0, -1, -10, -100, -1000, -INFINITY};
++    Belief belief = {.items=positions, .count=6, .logw=logw};
++    int hits[6][6] = {{0}}, chosen[6];
++    uint64_t rng = 29;
++    for (int trial = 0; trial < 18000; ++trial) {
++        uint64_t same_seed = rng;
++        int other[2];
++        belief.logw = logw;
++        assert(m4_uniform_sample(&belief, 2, &rng, excluded, 2, 0, chosen) == 2);
++        belief.logw = NULL;
++        assert(m4_uniform_sample(&belief, 2, &same_seed, excluded, 2, 0, other) == 2);
++        assert(rng == same_seed && chosen[0] == other[0] && chosen[1] == other[1]);
++        ++hits[chosen[0]][chosen[1]];
++    }
++    for (int i = 0; i < 6; ++i) for (int j = 0; j < 6; ++j) {
++        if (i == j || i == 1 || i == 4 || j == 1 || j == 4) assert(hits[i][j] == 0);
++        else assert(abs(hits[i][j] - 1500) < 180);
++    }
++    assert(m4_uniform_sample(&belief, 6, &rng, excluded, 2, 0, chosen) == 4);
++    int mask = 0;
++    for (int i = 0; i < 4; ++i) mask |= 1 << chosen[i];
++    assert(mask == 45); /* rows 0, 2, 3, 5 */
++    assert(m4_uniform_sample(&belief, 0, &rng, NULL, 0, 0, NULL) == 0);
++    assert(m4_uniform_sample(&belief, 1, &rng, NULL, 0, 1e-9, chosen) == -1);
++    belief.count = 1;
++    a = position_key(positions);
++    assert(m4_uniform_sample(&belief, 1, &rng, &a, 1, 0, chosen) == 0);
++    belief.count = 0;
++    assert(m4_uniform_sample(&belief, 1, &rng, NULL, 0, 0, chosen) == 0);
++    puts("uniform fresh draw: 18000 paired seeds, ordered pair frequencies, exclusions, exhaustion and timeout passed");
++}
++
++/* Read the board from the saved search root; checking the chosen chess move
++ * would not tell us which hidden world the solver actually received. */
++static int drawn_root(const Belief *b, const char *view, uint64_t seed) {
++    M4Search *s = m4_create(WHITE);
++    assert(s && m4_observe(s, view));
++    M4Params p = {.samples=1, .max_nodes=10000, .max_iterations=4,
++                  .iterations_per_round=1, .seconds=2, .seed=seed};
++    M4Stats stats;
++    SearchResult result;
++    assert(m4_decide(s, b, &p, &result, &stats));
++    assert(stats.fresh == 1 && stats.carried == 0 && stats.snapshot);
++    FILE *trace = tmpfile();
++    assert(trace && m4_trace_last(s, result.move, trace, 100));
++    rewind(trace);
++    char line[2048], board[65], match[128];
++    int index = -1;
++    while (fgets(line, sizeof(line), trace)) {
++        for (int i = 0; i < 2; ++i) {
++            pos_to_board_string(&b->items[i], board);
++            snprintf(match, sizeof(match), "\"path\":\"\",\"board\":\"%s\"", board);
++            if (strstr(line, match)) { assert(index == -1); index = i; }
++        }
++    }
++    assert(index >= 0);
++    fclose(trace);
++    m4_free(s);
++    return index;
++}
++
+ int main(void) {
+     fow_init();zobrist_init();
++    test_uniform_draw();
+     Position p[2];pos_clear(&p[0]);p[0].side=WHITE;
+     pos_put(&p[0],6,WHITE,KING);pos_put(&p[0],22,WHITE,PAWN);
+     pos_put(&p[0],31,BLACK,BISHOP);pos_put(&p[0],60,BLACK,KING);
+@@ -16,6 +91,12 @@ int main(void) {
+     char seen[2][65];observation(&p[0],WHITE,seen[0]);observation(&p[1],WHITE,seen[1]);assert(!strcmp(seen[0],seen[1]));
+     MoveList m={.moves={MAKE_MOVE(22,31,NO_PIECE),MAKE_MOVE(6,7,NO_PIECE)},.count=2};
+     float weights[]={0,-30};Belief b={.items=p,.logw=weights,.count=2,.us=WHITE};
++    /* These seeds choose opposite boards in a two-item uniform draw. */
++    assert(!unsetenv("MIST_M4_UNIFORM_FRESH"));
++    assert(drawn_root(&b, seen[0], 0) == 0 && drawn_root(&b, seen[0], 2) == 0);
++    assert(!setenv("MIST_M4_UNIFORM_FRESH", "1", 1));
++    assert(drawn_root(&b, seen[0], 0) == 1 && drawn_root(&b, seen[0], 2) == 0);
++    assert(!unsetenv("MIST_M4_UNIFORM_FRESH"));
+     Position q=p[1];Undo u;make_move(&q,m.moves[0],&u);assert(mover_left_king_capturable(&q));
+     q=p[0];make_move(&q,m.moves[0],&u);assert(!mover_left_king_capturable(&q));
+     int indices[2]={-1,-1};M4WitnessStats st;unsigned char known[2]={0,0};
+-- 
+2.43.0
+
+
+From f558f90953f29d62b1d06766e16e1f415a98f3ac Mon Sep 17 00:00:00 2001
+From: henrytan <henrytan@mit.edu>
+Date: Wed, 2 Dec 2026 18:45:20 -0800
+Subject: [PATCH 2/5] Separate search carry and fixed iterations for controlled
+ M4 games
+
+---
+ src/m4search.c | 37 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
+
+diff --git a/src/m4search.c b/src/m4search.c
+index a8c9896..5d0315e 100644
+--- a/src/m4search.c
++++ b/src/m4search.c
+@@ -46,6 +46,8 @@ struct M4Search {
+     M4SF *sf;
+     int workers;
+     int uniform_fresh;
++    int cold_start;
++    int fixed_iterations;
+     double solve_fraction;
+     int min_fresh;
+     int child_alternates;
+@@ -71,6 +73,22 @@ M4Search *m4_create(int us) {
+     M4Search *s=calloc(1,sizeof(*s));if(!s)return NULL;
+     const char *draw = getenv("MIST_M4_UNIFORM_FRESH");
+     s->uniform_fresh = draw && !strcmp(draw, "1");
++    const char *cold = getenv("MIST_M4_COLD_START");
++    s->cold_start = cold && !strcmp(cold, "1");
++    const char *iterations = getenv("MIST_M4_FIXED_ITERATIONS");
++    if (iterations) {
++        char *end;
++        long value = strtol(iterations, &end, 10);
++        if (!*iterations || *end || value < 1 || value > 1000000) {
++            fputs("mist: invalid MIST_M4_FIXED_ITERATIONS\n", stderr);
++            free(s);
++            return NULL;
++        }
++        s->fixed_iterations = (int)value;
++    }
++    if (s->cold_start || s->fixed_iterations)
++        fprintf(stderr, "mist: M4 cold_start=%d fixed_iterations=%d\n",
++                s->cold_start, s->fixed_iterations);
+     if (s->uniform_fresh) fputs("mist: M4 fresh worlds sampled uniformly\n", stderr);
+     kluss_blueprint_init(&s->blueprint);s->us=us;s->next_scope=1;s->snapshot_ply=-1;s->leaf_scale=1;s->solve_fraction=.75;return s;
+ }
+@@ -116,6 +134,17 @@ int m4_observe(M4Search *s,const char view[65]) {
+ }
+ int m4_played(M4Search *s,Move actual) {
+     if(!s||!s->seen||s->pending||s->ply%2!=s->us)return 0;
++    if (s->cold_start) {
++        /* The previous solve may affect today's guard and action. Discard it
++         * only once the caller has committed to the actual move. Keep the
++         * private history, turn phase, belief (caller-owned) and evaluator. */
++        kluss_blueprint_free(&s->blueprint);
++        free(s->board); s->board = NULL;
++        free(s->trace_alternates); s->trace_alternates = NULL; s->trace_groups = 0;
++        s->reference_valid = 0;
++        s->snapshot_ply = -1;
++        s->next_scope = 1;
++    }
+     s->actual=actual;s->pending=1;return 1;
+ }
+ uint64_t m4_own_history(const M4Search *s){return s?s->own:0;}
+@@ -385,6 +414,12 @@ int m4_decide(M4Search *s,const Belief *b,const M4Params *p,SearchResult *out,M4
+     memset(out,0,sizeof(*out));memset(stats,0,sizeof(*stats));double start=now();
+     if(!s||!b||!p||!s->seen||s->pending||s->ply%2!=s->us||b->us!=s->us||!b->count||p->samples<=0
+        ||p->max_nodes<256||p->seconds<=0||p->iterations_per_round<=0||p->expansions_per_round<0)return 0;
++    M4Params fixed;
++    if (s->fixed_iterations) {
++        fixed = *p;
++        fixed.max_iterations = s->fixed_iterations;
++        p = &fixed;
++    }
+     stats->ply=s->ply;Game raw;game_init(&raw);Gadget gadget;memset(&gadget,0,sizeof(gadget));game_init(&gadget.game);
+     KlussPrepared prepared;kluss_prepared_init(&prepared);GadgetSolver solver;gadget_solver_init(&solver);
+     ChessTree t={0};t.game=&raw;t.us=s->us;t.max_nodes=p->max_nodes;t.rng=p->seed;t.deadline=start+p->seconds*s->solve_fraction;t.sf=s->sf;t.workers=s->workers&&sf_ready()?sf_workers():0;if(t.workers>8)t.workers=8;t.leaf_scale=s->leaf_scale;
+@@ -513,7 +548,7 @@ int m4_decide(M4Search *s,const Belief *b,const M4Params *p,SearchResult *out,M4
+             if(!gadget_iteration(&gadget,++iteration,&solver))goto done;
+             if(settle_started)++stats->settle_iterations;
+             int mode=solver.max_enter>1e-9;if(last_mode>=0&&mode!=last_mode)++stats->mode_changes;last_mode=mode;
+-            if(now()-start>=p->seconds*.5) {
++            if(s->fixed_iterations ? iteration > s->fixed_iterations/2 : now()-start>=p->seconds*.5) {
+                 stability_started=1;int ro=gadget.game.is_offset[root_I];
+                 for(int a=0;a<legal.count;++a)if(solver.strategy[ro+a]<=1e-6)stable[a]=0;
+             }
+-- 
+2.43.0
+
+
+From 6fa5066381f8606fea9a18658a77568e6eb91136 Mon Sep 17 00:00:00 2001
+From: henrytan <henrytan@mit.edu>
+Date: Wed, 2 Dec 2026 18:50:38 -0800
+Subject: [PATCH 3/5] Rebuild M4 strategy on recorded prefixes before scoring
+ replay decisions
+
+---
+ src/main.c | 82 +++++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 59 insertions(+), 23 deletions(-)
+
+diff --git a/src/main.c b/src/main.c
+index 9d4aceb..843c7e7 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -36,6 +36,24 @@ static int is_view(const char *s) {
+     return 1;
+ }
+ 
++/* Decode the referee's historical action, including an en passant whose
++ * target is ambiguous in the view. Zero is never a generated move. */
++static Move replay_move(const char *uci, const MoveList *allowed, const Belief *b) {
++    MoveList full;
++    const MoveList *list = allowed;
++    for (int pass = 0; pass < 2; ++pass) {
++        for (int i = 0; i < list->count; ++i) {
++            char candidate[6];
++            move_to_uci(list->moves[i], candidate);
++            if (!strcmp(candidate, uci)) return list->moves[i];
++        }
++        if (!b->count || pass == 1) break;
++        generate_moves(&b->items[0], &full);
++        list = &full;
++    }
++    return 0;
++}
++
+ /* Legal in every position of P: with P exact (never capped) the true board is
+  * among them, so this proves legality where the view alone cannot (an en
+  * passant whose taken pawn another piece of ours also attacks). */
+@@ -313,6 +331,9 @@ int main(void) {
+     /* decision replay (tests): our first decisions play these moves (comma
+      * separated UCI, as the game went) and the next one is searched */
+     const char *forced = getenv("MIST_FORCE_MOVES");
++    const char *warm = getenv("MIST_M4_REPLAY_PREFIX");
++    const int warm_prefix = warm && strcmp(warm, "1") == 0 && getenv("MIST_SEARCH")
++        && strcmp(getenv("MIST_SEARCH"), "m4") == 0;
+     const char *truth_seq = getenv("MIST_TRUTH_SEQ");
+     /* MIST_STOCKFISH=path: Stockfish scores the search's leaves (paper, 3.3) */
+     if (getenv("MIST_STOCKFISH") && *getenv("MIST_STOCKFISH"))
+@@ -413,6 +434,8 @@ int main(void) {
+         if (sf_ready()) gp.samples = 32;
+         if (getenv("MIST_SAMPLES")) gp.samples = atoi(getenv("MIST_SAMPLES"));
+         if (remaining < 20) { gp.samples = 32; gp.seconds = 0.3; }
++        const int replaying = forced && *forced;
++        const int skip_search = replaying && !warm_prefix;
+         MoveList allowed;
+         view_moves(view, us, front.castle, &allowed);
+         /* ahead: leave out the moves that would make our pieces stand as they
+@@ -435,7 +458,7 @@ int main(void) {
+         double mrisk[256], mleast = 1e9, material_seconds = 0;
+         int have_mrisk = 0;
+         double prisk[256]; int have_prisk = 0;
+-        if ((mguard >= 0 || pguard >= 0 || getenv("MIST_RISK") || getenv("MIST_MATERIAL_DIAG")) && b.count > 0 && allowed.count > 1 && !(forced && *forced)) {
++        if ((mguard >= 0 || pguard >= 0 || getenv("MIST_RISK") || getenv("MIST_MATERIAL_DIAG")) && b.count > 0 && allowed.count > 1 && !skip_search) {
+             const double material_started = now_seconds();
+             if (pguard >= 0) {   /* one pass gives both measures */
+                 for (int i = 0; i < allowed.count; ++i) {
+@@ -452,7 +475,7 @@ int main(void) {
+         int have_qrisk = 0, qout[256];
+         memset(qout, 0, sizeof qout);
+         const double guards_started = now_seconds();
+-        if ((qguard >= 0 || getenv("MIST_RISK")) && b.count > 0 && allowed.count > 1 && !(forced && *forced)) {
++        if ((qguard >= 0 || getenv("MIST_RISK")) && b.count > 0 && allowed.count > 1 && !skip_search) {
+             for (int i = 0; i < allowed.count; ++i) {
+                 queen_risks(&b, allowed.moves[i], qcap, guard_temp, qloss, &qrisk[i], &qriskt[i]);
+                 if (qrisk[i] < qleast) qleast = qrisk[i];
+@@ -465,7 +488,7 @@ int main(void) {
+          * (king + qweight x queen) when the queen guard is on; qout only marks
+          * what the queen added, for the log */
+         const double lam = (qguard >= 0 && have_qrisk) ? qweight : 0.0;
+-        if (guard >= 0 && b.count > 0 && allowed.count > 1 && !(forced && *forced)) {
++        if (guard >= 0 && b.count > 0 && allowed.count > 1 && !skip_search) {
+             /* Two weightings. The fitted one catches a check the belief gives
+              * a few percent (the a5 queen check after 1.d4: 3%). The sharper
+              * one (weight^temp) keeps only the moves safe where the belief
+@@ -541,27 +564,33 @@ int main(void) {
+         }
+         SearchResult r; int ok = 0;
+         memset(&r, 0, sizeof r);
+-        if (forced && *forced) {
+-            char want[8] = ""; int k = 0;
+-            while (forced[k] && forced[k] != ',' && k < 7) { want[k] = forced[k]; ++k; }
+-            forced += forced[k] == ',' ? k + 1 : k;
+-            for (int i = 0; i < allowed.count && !ok; ++i) { char u[6]; move_to_uci(allowed.moves[i], u); if (strcmp(u, want) == 0) { r.move = allowed.moves[i]; ok = 1; } }
+-            if (!ok && b.count > 0) {   /* e.g. en passant the view cannot prove */
+-                MoveList l; generate_moves(&b.items[0], &l);
+-                for (int i = 0; i < l.count && !ok; ++i) { char u[6]; move_to_uci(l.moves[i], u); if (strcmp(u, want) == 0) { r.move = l.moves[i]; ok = 1; } }
+-            }
+-            if (!ok) { fprintf(stderr, "mist: forced move %s not found\n", want); break; }
+-            if (getenv("MIST_RISK")) {   /* diagnostics: the played move's risk on P, and the least */
++        Move recorded = 0;
++        if (replaying) {
++            const size_t len = strcspn(forced, ",");
++            char want[6];
++            if (len < 4 || len >= sizeof want) { fputs("mist: invalid replay move\n", stderr); break; }
++            memcpy(want, forced, len);
++            want[len] = 0;
++            forced += len;
++            if (*forced == ',') ++forced;
++            recorded = replay_move(want, &allowed, &b);
++            if (!recorded) { fprintf(stderr, "mist: forced move %s not found\n", want); break; }
++            if (getenv("MIST_RISK")) {
+                 double least = 1;
+-                for (int i = 0; i < allowed.count; ++i) { const double x = king_risk(&b, allowed.moves[i]); if (x < least) least = x; }
+-                fprintf(stderr, "mist: played %s risk %.4f least %.4f |P|=%zu%s\n", want, king_risk(&b, r.move), least, b.count, b.overflowed ? "(capped)" : "");
++                for (int i = 0; i < allowed.count; ++i) {
++                    const double x = king_risk(&b, allowed.moves[i]);
++                    if (x < least) least = x;
++                }
++                fprintf(stderr, "mist: played %s risk %.4f least %.4f |P|=%zu%s\n", want, king_risk(&b, recorded), least, b.count, b.overflowed ? "(capped)" : "");
++            }
++            if (skip_search) {
++                printf("move %s\n", want); fflush(stdout);
++                clock_left = reported - (now_seconds() - view_at) + increment;
++                front_play(&front, view, recorded);
++                if (m4 && !m4_played(m4, recorded)) { m4_free(m4); m4 = NULL; }
++                last = recorded; moved = 1; ++decisions;
++                continue;
+             }
+-            printf("move %s\n", want); fflush(stdout);
+-            clock_left = reported - (now_seconds() - view_at) + increment;
+-            front_play(&front, view, r.move);
+-            if (m4 && !m4_played(m4, r.move)) { m4_free(m4); m4 = NULL; }
+-            last = r.move; moved = 1; ++decisions;
+-            continue;
+         }
+         /* one move the view allows: play it, the clock keeps the budget */
+         if (allowed.count == 1) { r.move = allowed.moves[0]; r.our_moves = 1; r.probability = 1.0; ok = 1; }
+@@ -623,13 +652,20 @@ int main(void) {
+         fprintf(stderr, "mist: n=%d |P|=%zu%s samples=%d moves=%d infosets=%d nodes=%d iters=%d p=%.2f v=%+.3f lead=%+d clock=%.1f sf=%ld/%.1fs mr=%.2f/%.2f hist=%lu/%lu move=%s\n",
+                 ++decisions, b.count, b.overflowed ? "(capped)" : "", r.samples, r.our_moves, r.opponent_infosets, r.nodes,
+                 r.iterations, r.probability, r.value, lead, remaining, sf_calls, sf_seconds, chosen_mrisk, have_mrisk ? mleast : -1.0, hist_hits, hist_lookups, uci);
++        if (replaying) {
++            char actual[6];
++            move_to_uci(recorded, actual);
++            fprintf(stderr, "mist: replay prefix n=%d proposed=%s actual=%s\n", decisions, uci, actual);
++            r.move = recorded;
++            move_to_uci(recorded, uci);
++        }
+         printf("move %s\n", uci); fflush(stdout);
+         clock_left = reported - (now_seconds() - view_at) + increment;
+         front_play(&front, view, r.move);
+         if (m4 && !m4_played(m4, r.move)) { fprintf(stderr, "mist: m4 lost the protocol phase; GT-CFR from here\n"); m4_free(m4); m4 = NULL; }
+         (void)m4_used;
+         last = r.move; moved = 1;
+-        if (forced) break;   /* decision replay: one searched decision */
++        if (forced && !replaying) break;   /* stop after the first unforced decision */
+     }
+     belief_free(&b);
+     m4_free(m4);
+-- 
+2.43.0
+
+
+From c3d940c97f3299f29347b1a0759bf0cb2fc8b1f3 Mon Sep 17 00:00:00 2001
+From: henrytan <henrytan@mit.edu>
+Date: Wed, 2 Dec 2026 18:52:23 -0800
+Subject: [PATCH 4/5] Allow a bounded GT-CFR opening before Black's first M4
+ solve
+
+---
+ src/main.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/src/main.c b/src/main.c
+index 843c7e7..f80fc32 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -347,6 +347,20 @@ int main(void) {
+      * cannot decide, and with under 20 s on the clock). */
+     const int want_m4 = getenv("MIST_SEARCH") && strcmp(getenv("MIST_SEARCH"), "m4") == 0;
+     M4Search *m4 = want_m4 ? m4_create(us) : NULL;
++    /* Experimental Black opening controller. Observations and actual moves
++     * still reach M4, so its first solve uses the complete private history. */
++    int opening_gt = 0;
++    const char *opening = getenv("MIST_M4_BLACK_OPENING_GT");
++    if (opening && want_m4 && us == BLACK) {
++        char *end;
++        long value = strtol(opening, &end, 10);
++        if (!*opening || *end || value < 0 || value > 100) {
++            fputs("mist: invalid MIST_M4_BLACK_OPENING_GT\n", stderr);
++            m4_free(m4); sf_stop();
++            return 1;
++        }
++        opening_gt = (int)value;
++    }
+     M4SF *m4sf = NULL;
+     const double m4_share = getenv("MIST_M4_BUDGET") ? atof(getenv("MIST_M4_BUDGET")) : 1.0;
+     if (m4) {
+@@ -597,7 +611,9 @@ int main(void) {
+         /* GT-CFR by default (MIST_SEARCH=twoply for the fixed two-ply search) */
+         const int twoply = getenv("MIST_SEARCH") && strcmp(getenv("MIST_SEARCH"), "twoply") == 0;
+         int m4_used = 0;
+-        if (!ok && b.count > 0 && m4 && remaining >= 20) {
++        const int opening_turn = m4 && decisions < opening_gt;
++        if (opening_turn) fprintf(stderr, "mist: black opening GT decision=%d\n", decisions + 1);
++        if (!ok && b.count > 0 && m4 && !opening_turn && remaining >= 20) {
+             /* what the guards and the update already spent comes off the budget */
+             const double spent = now_seconds() - view_at - (reported - remaining);
+             double m4_seconds = (budget - (spent > 0 ? spent : 0)) * m4_share;
+-- 
+2.43.0
+
+
+From e04ef7c7292859f9f135734dc74ed7710e905071 Mon Sep 17 00:00:00 2001
+From: henrytan <henrytan@mit.edu>
+Date: Wed, 2 Dec 2026 18:57:54 -0800
+Subject: [PATCH 5/5] Detect a search with zero regret updates and support
+ bounded fallback
+
+---
+ Makefile                        |  7 +++++
+ src/m4search.c                  |  9 ++++++
+ tests/test_m4_iteration_guard.c | 55 +++++++++++++++++++++++++++++++++
+ 3 files changed, 71 insertions(+)
+ create mode 100644 tests/test_m4_iteration_guard.c
+
+diff --git a/Makefile b/Makefile
+index 300f75d..8bcd535 100644
+--- a/Makefile
++++ b/Makefile
+@@ -159,3 +159,10 @@ test_m4_resample: build/test_m4_resample
+ # Offline structural labels only; never linked into the submitted engine.
+ build/m4_dilemma_labels: src/board.c src/fow.h tools/m4_dilemma_labels.c
+ 	mkdir -p build && $(CC) $(CFLAGS) src/board.c tools/m4_dilemma_labels.c -o $@
++
++build/test_m4_iteration_guard: $(M4_CHESS) $(M4_HDR) src/m4search.h tests/test_m4_iteration_guard.c
++	mkdir -p build && $(CC) $(CFLAGS) $(M4_CHESS) tests/test_m4_iteration_guard.c -Wl,--wrap=gadget_seed_blueprint,--wrap=clock_gettime -lm -o $@
++test_m4_iteration_guard: build/test_m4_iteration_guard
++	./build/test_m4_iteration_guard
++.PHONY: test_m4_iteration_guard
++test_m4: test_m4_iteration_guard
+diff --git a/src/m4search.c b/src/m4search.c
+index 5d0315e..fc0fc2d 100644
+--- a/src/m4search.c
++++ b/src/m4search.c
+@@ -47,6 +47,7 @@ struct M4Search {
+     int workers;
+     int uniform_fresh;
+     int cold_start;
++    int require_iteration;
+     int fixed_iterations;
+     double solve_fraction;
+     int min_fresh;
+@@ -73,6 +74,8 @@ M4Search *m4_create(int us) {
+     M4Search *s=calloc(1,sizeof(*s));if(!s)return NULL;
+     const char *draw = getenv("MIST_M4_UNIFORM_FRESH");
+     s->uniform_fresh = draw && !strcmp(draw, "1");
++    const char *guard = getenv("MIST_M4_REQUIRE_ITERATION");
++    s->require_iteration = guard && !strcmp(guard, "1");
+     const char *cold = getenv("MIST_M4_COLD_START");
+     s->cold_start = cold && !strcmp(cold, "1");
+     const char *iterations = getenv("MIST_M4_FIXED_ITERATIONS");
+@@ -582,6 +585,12 @@ int m4_decide(M4Search *s,const Belief *b,const M4Params *p,SearchResult *out,M4
+         }
+     }
+     if(settle_started)stats->settle_seconds=now()-settle_started;
++    /* Setup can exhaust the solve interval. Do not advertise the initial
++     * strategy as a completed solve or replace the last solved blueprint. */
++    if (!iteration) {
++        fprintf(stderr, "mist: m4 zero iterations ply=%d return_to_front=%d\n", s->ply, s->require_iteration);
++        if (s->require_iteration) goto done;
++    }
+     x=malloc((size_t)gadget.game.n_slots*sizeof(double));if(!x)goto done;pcfr_current(&gadget.game,x);
+     int o=gadget.game.is_offset[root_I],best=0;
+     if(gadget.game.is_actions[root_I]!=legal.count)goto done;
+diff --git a/tests/test_m4_iteration_guard.c b/tests/test_m4_iteration_guard.c
+new file mode 100644
+index 0000000..77f9ac2
+--- /dev/null
++++ b/tests/test_m4_iteration_guard.c
+@@ -0,0 +1,55 @@
++#define _POSIX_C_SOURCE 200809L
++#include "../src/m4search.h"
++#include "../src/gadget.h"
++#include <assert.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <time.h>
++
++/* Advance the monotonic clock immediately after gadget setup. The real
++ * solver, sampling path and front-end return contract still execute. */
++static int expire_after_setup, expired;
++int __real_gadget_seed_blueprint(Gadget *, const Game *, const double *);
++int __wrap_gadget_seed_blueprint(Gadget *g, const Game *source, const double *strategy) {
++    int ok = __real_gadget_seed_blueprint(g, source, strategy);
++    if (ok && (expire_after_setup || getenv("M4_TEST_EXPIRE"))) expired = 1;
++    return ok;
++}
++int __real_clock_gettime(clockid_t, struct timespec *);
++int __wrap_clock_gettime(clockid_t clock, struct timespec *time) {
++    int status = __real_clock_gettime(clock, time);
++    if (!status && clock == CLOCK_MONOTONIC && expired) time->tv_sec += 2;
++    return status;
++}
++static void decision(int guard, int expire) {
++    assert(setenv("MIST_M4_REQUIRE_ITERATION", guard ? "1" : "0", 1) == 0);
++    expired = 0;
++    expire_after_setup = expire;
++    Position p;
++    pos_start(&p);
++    Belief b = {.items=&p, .count=1, .us=WHITE};
++    M4Search *s = m4_create(WHITE);
++    char view[65];
++    observation(&p, WHITE, view);
++    assert(m4_observe(s, view));
++    M4Params params = {.samples=1, .max_nodes=10000, .max_iterations=10,
++                       .expansions_per_round=4, .iterations_per_round=2, .seconds=1, .seed=23};
++    M4Stats stats;
++    SearchResult result = {0};
++    int ok = m4_decide(s, &b, &params, &result, &stats);
++    assert(expired == expire);
++    assert(ok == !(guard && expire));
++    if (expire) assert(result.iterations == 0);
++    else assert(result.iterations == 10 && stats.snapshot);
++    if (!ok) assert(!stats.snapshot);
++    m4_free(s);
++}
++int main(void) {
++    fow_init();
++    zobrist_init();
++    decision(0, 1);
++    decision(1, 1);
++    decision(1, 0);
++    puts("test_m4_iteration_guard: expired setup reproduces zero iterations; guarded failure, normal solve passed");
++    return 0;
++}
+-- 
+2.43.0
+
