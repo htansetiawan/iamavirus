@@ -1,0 +1,200 @@
+{
+  "game": "p7-a-black.json",
+  "requested_threshold": 0.001,
+  "matched_archived_population_counts": 22,
+  "forced_prefix": 25,
+  "proposals_equal_actual": 21,
+  "original_decision_26": {
+    "n": "26",
+    "|P|": "143(capped)",
+    "samples": "245",
+    "moves": "32",
+    "infosets": "1995",
+    "nodes": "131443",
+    "iters": "969",
+    "p": "1.00",
+    "v": "+0.821",
+    "lead": "+3",
+    "clock": "63.6",
+    "sf": "89228/139.0s",
+    "mr": "0.00/0.00",
+    "hist": "133/227205",
+    "move": "b8c6"
+  },
+  "warm_decision_26": {
+    "n": "26",
+    "|P|": "143(capped)",
+    "samples": "245",
+    "moves": "32",
+    "infosets": "1675",
+    "nodes": "122535",
+    "iters": "915",
+    "p": "1.00",
+    "v": "+0.781",
+    "lead": "+3",
+    "clock": "63.6",
+    "sf": "67598/181.8s",
+    "mr": "0.00/0.00",
+    "hist": "133/203185",
+    "move": "b5e8"
+  },
+  "original_m4": {
+    "ok": "1",
+    "ply": "51",
+    "carry": "245",
+    "offI": "2229",
+    "fresh": "0",
+    "groups": "245",
+    "expand": "2952",
+    "fallback": "0",
+    "snapshot": "1",
+    "setup": "0.048",
+    "solve": "4.255",
+    "save": "0.034",
+    "total": "4.336",
+    "budget": "4.776",
+    "over": "0",
+    "enter": "1.0000",
+    "support": "1",
+    "avoid": "0",
+    "sf": "0/0/0.00s",
+    "scored": "82840"
+  },
+  "warm_m4": {
+    "ok": "1",
+    "ply": "51",
+    "carry": "245",
+    "offI": "2437",
+    "fresh": "0",
+    "groups": "245",
+    "expand": "2831",
+    "fallback": "0",
+    "snapshot": "1",
+    "setup": "0.047",
+    "solve": "4.249",
+    "save": "0.055",
+    "total": "4.350",
+    "budget": "4.772",
+    "over": "0",
+    "enter": "1.0000",
+    "support": "1",
+    "avoid": "0",
+    "sf": "0/0/0.00s",
+    "scored": "78817"
+  },
+  "warm_truth": "mist: truth v=51 |P|=143(capped) share=0.00185 rank=119",
+  "controlled_truth": {
+    "51": [
+      143,
+      "share=0.00185 rank=119"
+    ],
+    "52": [
+      12,
+      "share=0.12243 rank=3"
+    ],
+    "53": [
+      11,
+      "share=0.12037 rank=3"
+    ]
+  },
+  "population_before_Nc6": {
+    "all": {
+      "count": 143,
+      "fraction": 1.0
+    },
+    "white_rook_a8": {
+      "count": 12,
+      "fraction": 0.015121250398836408
+    },
+    "safe_rook_capture": {
+      "count": 12,
+      "fraction": 0.015121250398836408
+    },
+    "safe_rook_capture_with_retake": {
+      "count": 11,
+      "fraction": 0.014841747112866305
+    },
+    "true_rules_position_key": {
+      "count": 1,
+      "fraction": 0.0018512196080847307
+    }
+  },
+  "warm_search_root_reach_before_Nc6": {
+    "all": {
+      "count": 245,
+      "fraction": 1.0
+    },
+    "white_rook_a8": {
+      "count": 21,
+      "fraction": 0.19532379055116747
+    },
+    "safe_rook_capture": {
+      "count": 21,
+      "fraction": 0.19532379055116747
+    },
+    "safe_rook_capture_with_retake": {
+      "count": 20,
+      "fraction": 0.19111985010698548
+    },
+    "true_rules_position_key": {
+      "count": 2,
+      "fraction": 0.008207656125784555
+    }
+  },
+  "population_after_Rxf8": {
+    "all": {
+      "count": 11,
+      "fraction": 1.0
+    },
+    "fatal_Kxf8": {
+      "count": 1,
+      "fraction": 0.044641086287031104
+    },
+    "attacker_Qa3": {
+      "count": 1,
+      "fraction": 0.044641086287031104
+    },
+    "true_rules_position_key": {
+      "count": 1,
+      "fraction": 0.12036937135502059
+    }
+  },
+  "decision27_guard": [
+    "mist: guard g8h7 k 0.00000/0.00000 q 0.00000/0.00000 m 1.000 out=0",
+    "mist: guard g8f8 k 0.06859/0.04464 q 0.00000/0.00000 m -4.777 out=1"
+  ],
+  "original_decision_27": {
+    "n": "27",
+    "|P|": "11(capped)",
+    "samples": "20",
+    "moves": "33",
+    "infosets": "1476",
+    "nodes": "91341",
+    "iters": "2302",
+    "p": "1.00",
+    "v": "-0.940",
+    "lead": "-2",
+    "clock": "61.3",
+    "sf": "92431/141.6s",
+    "mr": "1.00/-4.78",
+    "hist": "133/227217",
+    "move": "g8h7"
+  },
+  "archive_thinning": [
+    "mist: clock 127.3 s: P thinned from 200000 to 143094 before the update"
+  ],
+  "warm_thinning": [
+    "mist: clock 126.3 s: P thinned from 200000 to 122712 before the update"
+  ],
+  "input_hashes": {
+    "/home/henrytan/fable-persist/kluss/builds/v41b-vs-v38/p7-a-black.json": "73b1bfe00a6bf1a3ae47938e9efcdd65c5353e017c21a361b991db92ce3b6f2b",
+    "/tmp/astra-m4-warm-replay-20261203/build/mist": "da66bc4da378c4c211fa4c34f23a3bcd36f053e8f1d88f0402183fb266e677c9",
+    "/home/henrytan/fable-persist/kluss/builds/v41b-vs-v38/a/iamavirus-v41b/bin/stockfish": "ee37a332307846bf5180d178fc3450d2e3415e2e3b31f224fef2bb3d959e715a",
+    "/home/henrytan/fable-persist/kluss/builds/v41b-vs-v38/a/iamavirus-v41b/data/history.bin": "766750ee31fc5c8af327d9ea009959a29a78bc2db5647eefffd77b55a072e9f4",
+    "/tmp/astra-fable-p7-review-20261203/feed": "ffada0042f742a0110266122ef0e4c3b84c7bb6a4886117b2bdfe0f6cf0d9005"
+  },
+  "raw_evidence": {
+    "file": "/media/henrytan/seagate/iamavirus/astra/astra-m4-p7-review-20261203.tgz",
+    "sha256": "9b8006a74a623c69ca3f29da4c5a143a2bed76083e65ae312293b2c0d465e42d"
+  }
+}
