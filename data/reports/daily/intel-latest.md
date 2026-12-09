@@ -1,20 +1,20 @@
-# Learning and intelligence status, 2026-12-08 11:09 UTC
+# Learning and intelligence status, 2026-12-09 12:28 UTC
 
-Corpus: **326,451 games**. Latest game: 2026-12-08T10:14:41.079219403+00:00. Leaderboard snapshot: 2026-12-08T10:15:17.309763+00:00.
+Corpus: **331,232 games**. Latest game: 2026-12-09T10:06:20.603361312+00:00. Leaderboard snapshot: 2026-12-09T10:07:00.769820+00:00.
 
-Coverage: last 24 hours include **130 of our games** and **1136 games solely between other teams**. Newest other-team game: 2026-12-08T10:14:41.079219+00:00.
+Coverage: last 24 hours include **76 of our games** and **3314 games solely between other teams**. Newest other-team game: 2026-12-09T10:06:20.603361+00:00.
 
 Both feeds have recent records; this freshness check does not establish complete API coverage.
 
 | Feed | Latest evidence | How it reaches the bot |
 |---|---|---|
-| Replay and training data | Manifest modified 2026-12-07T20:31:30.400000+00:00; move-export metadata in JSON | Training input; no automatic promotion |
-| Taxonomy | 296 played-version/colour groups; previous report 2026-12-07T12:44:39 | Diagnosis and case selection; not an input to the live policy or belief |
+| Replay and training data | Manifest modified 2026-12-08T22:06:52.770000+00:00; move-export metadata in JSON | Training input; no automatic promotion |
+| Taxonomy | 310 played-version/colour groups; previous report 2026-12-08T10:56:06 | Diagnosis and case selection; not an input to the live policy or belief |
 | Working move model | Declared fit 2026-10-29, 6776 games | Candidate probabilities; requires validation and packaging |
 | Active archive's history table | Snapshot v41; 638,059 records; release-map hash checked | Packaged model/table; changes require a new submission |
 | Reference history table | Archive v35, 151316 records | Fixed table packaged inside that archive; not updated by replay ingest |
 | Frozen regression suite | 1379 decisions; file modified 2026-10-12T00:48:04.508580+00:00 | Fixed comparison set; retain it across experiments |
-| Rolling loss index | 357 recent examples, at most 3 per opponent version / our version / colour | Supplement candidates; not replay-tested or a strength estimate |
+| Rolling loss index | 320 recent examples, at most 3 per opponent version / our version / colour | Supplement candidates; not replay-tested or a strength estimate |
 
 ## Reference versus active version
 
@@ -32,23 +32,23 @@ Select a behaviour by played version and colour, inspect actual replay cases, an
 
 The JSON contains the full bounded index. These are game pointers, not newly validated decision tests.
 
-- [tskb7xlw](https://www.mit.edu/~6.7980/fow/?tab=arena&game=tskb7xlw): our v41 as white vs Ex Republics v44, 9 plies, King capturable.
-- [i111y7f3](https://www.mit.edu/~6.7980/fow/?tab=arena&game=i111y7f3): our v41 as black vs Ex Republics v44, 6 plies, King capturable.
-- [abbc2t18](https://www.mit.edu/~6.7980/fow/?tab=arena&game=abbc2t18): our v41 as black vs 2jesters1king v6, 80 plies, King capturable.
-- [kau9cgn2](https://www.mit.edu/~6.7980/fow/?tab=arena&game=kau9cgn2): our v41 as white vs In Pawn Sight v14, 57 plies, King capturable.
-- [yubg4it6](https://www.mit.edu/~6.7980/fow/?tab=arena&game=yubg4it6): our v41 as black vs Fogbreakers v25, 72 plies, King capturable.
-- [o08urx1k](https://www.mit.edu/~6.7980/fow/?tab=arena&game=o08urx1k): our v41 as white vs Surprise! v19, 67 plies, King capturable.
-- [xsx7i0me](https://www.mit.edu/~6.7980/fow/?tab=arena&game=xsx7i0me): our v41 as black vs Team 319 v3, 136 plies, King capturable.
-- [asvyue2u](https://www.mit.edu/~6.7980/fow/?tab=arena&game=asvyue2u): our v41 as black vs Next v21, 60 plies, King capturable.
-- [kxds5t6b](https://www.mit.edu/~6.7980/fow/?tab=arena&game=kxds5t6b): our v41 as black vs Ex Republics v44, 6 plies, King capturable.
-- [cgd9nus1](https://www.mit.edu/~6.7980/fow/?tab=arena&game=cgd9nus1): our v41 as white vs Ex Republics v44, 9 plies, King capturable.
-- [p5tapchq](https://www.mit.edu/~6.7980/fow/?tab=arena&game=p5tapchq): our v41 as black vs frog v15, 72 plies, King capturable.
-- [u2cu98fl](https://www.mit.edu/~6.7980/fow/?tab=arena&game=u2cu98fl): our v41 as black vs Instructors v4, 82 plies, King capturable.
-- [r3bq8otu](https://www.mit.edu/~6.7980/fow/?tab=arena&game=r3bq8otu): our v41 as white vs fog remover v9, 127 plies, King capturable.
-- [jiyw5bhp](https://www.mit.edu/~6.7980/fow/?tab=arena&game=jiyw5bhp): our v41 as black vs frog v15, 164 plies, King capturable.
-- [n4w4a3kd](https://www.mit.edu/~6.7980/fow/?tab=arena&game=n4w4a3kd): our v41 as white vs frog v15, 101 plies, King capturable.
-- [cij8od8h](https://www.mit.edu/~6.7980/fow/?tab=arena&game=cij8od8h): our v41 as white vs Next v21, 95 plies, King capturable.
-- [xbcl1h5c](https://www.mit.edu/~6.7980/fow/?tab=arena&game=xbcl1h5c): our v41 as black vs Next v21, 78 plies, King capturable.
-- [c9wpa571](https://www.mit.edu/~6.7980/fow/?tab=arena&game=c9wpa571): our v41 as white vs In Pawn Sight v14, 139 plies, King capturable.
-- [179hut5y](https://www.mit.edu/~6.7980/fow/?tab=arena&game=179hut5y): our v41 as black vs In Pawn Sight v14, 64 plies, King capturable.
-- [afoj6n9z](https://www.mit.edu/~6.7980/fow/?tab=arena&game=afoj6n9z): our v41 as black vs HYPOTHERMIA v19, 66 plies, King capturable.
+- [tcq6rz3g](https://www.mit.edu/~6.7980/fow/?tab=arena&game=tcq6rz3g): our v41 as white vs Strongly Invisible v42, 121 plies, King capturable.
+- [29ht3tir](https://www.mit.edu/~6.7980/fow/?tab=arena&game=29ht3tir): our v41 as white vs Next v21, 97 plies, King capturable.
+- [cvyyul9s](https://www.mit.edu/~6.7980/fow/?tab=arena&game=cvyyul9s): our v41 as black vs Next v21, 64 plies, King capturable.
+- [rs30zoxo](https://www.mit.edu/~6.7980/fow/?tab=arena&game=rs30zoxo): our v41 as black vs Magnus RLsen v19, 60 plies, King capturable.
+- [8z5itk3j](https://www.mit.edu/~6.7980/fow/?tab=arena&game=8z5itk3j): our v41 as black vs Cross-Registered Players v4, 74 plies, King capturable.
+- [vi4yk37j](https://www.mit.edu/~6.7980/fow/?tab=arena&game=vi4yk37j): our v41 as white vs Cross-Registered Players v4, 59 plies, King capturable.
+- [j3hh3dgl](https://www.mit.edu/~6.7980/fow/?tab=arena&game=j3hh3dgl): our v41 as black vs HYPOTHERMIA v19, 74 plies, King capturable.
+- [wqawu8vg](https://www.mit.edu/~6.7980/fow/?tab=arena&game=wqawu8vg): our v41 as white vs HYPOTHERMIA v19, 53 plies, King capturable.
+- [arnjf1hv](https://www.mit.edu/~6.7980/fow/?tab=arena&game=arnjf1hv): our v41 as black vs Trojan Horse v21, 126 plies, King capturable.
+- [tej7jfay](https://www.mit.edu/~6.7980/fow/?tab=arena&game=tej7jfay): our v41 as white vs Trojan Horse v21, 49 plies, King capturable.
+- [53s0jpkj](https://www.mit.edu/~6.7980/fow/?tab=arena&game=53s0jpkj): our v41 as black vs Unicorns v4, 68 plies, King capturable.
+- [nsvfnzj1](https://www.mit.edu/~6.7980/fow/?tab=arena&game=nsvfnzj1): our v41 as black vs Farsight v53, 78 plies, King capturable.
+- [16fz3nbh](https://www.mit.edu/~6.7980/fow/?tab=arena&game=16fz3nbh): our v41 as white vs Farsight v53, 5 plies, King capturable.
+- [njcwob7q](https://www.mit.edu/~6.7980/fow/?tab=arena&game=njcwob7q): our v41 as white vs Ex Republics v44, 13 plies, King capturable.
+- [29bqxsbc](https://www.mit.edu/~6.7980/fow/?tab=arena&game=29bqxsbc): our v41 as black vs Decent Chess Bot v7, 138 plies, King capturable.
+- [c1buizd7](https://www.mit.edu/~6.7980/fow/?tab=arena&game=c1buizd7): our v41 as white vs Decent Chess Bot v7, 73 plies, King capturable.
+- [rkkhtr0u](https://www.mit.edu/~6.7980/fow/?tab=arena&game=rkkhtr0u): our v41 as black vs Preface v16, 136 plies, King capturable.
+- [ctcnani0](https://www.mit.edu/~6.7980/fow/?tab=arena&game=ctcnani0): our v41 as white vs Preface v16, 143 plies, King capturable.
+- [kgg84ymd](https://www.mit.edu/~6.7980/fow/?tab=arena&game=kgg84ymd): our v41 as black vs Preface v16, 94 plies, King capturable.
+- [zw60vbh4](https://www.mit.edu/~6.7980/fow/?tab=arena&game=zw60vbh4): our v41 as black vs Instructors v4, 96 plies, King capturable.
