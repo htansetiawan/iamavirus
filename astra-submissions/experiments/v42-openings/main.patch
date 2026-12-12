@@ -1,0 +1,62 @@
+--- a/src/main.c
++++ b/src/main.c
+@@ -31,0 +32 @@
++#include "opening.h"
+@@ -356,6 +357,9 @@
+     int views = 0, moved = 0, decisions = 0, rebuilds = 0;
+     Move last = 0;
+     unsigned long long seed = getenv("FOW_SEED") ? strtoull(getenv("FOW_SEED"), NULL, 10) : 1;
++    const int use_opening = !getenv("ASTRA_OPENING") || atoi(getenv("ASTRA_OPENING")) != 0;
++    const uint64_t book_seed = opening_seed(seed);
++    uint64_t book_key = opening_extend(14695981039346656037ULL, us == WHITE ? "w" : "b");
+     double clock_left = base;       /* our clock when the next view comes, from the last reading */
+     double per_position = 2e-5;     /* seconds the opponent update costs per position of P, measured */
+     double view_at = now_seconds(); /* our clock runs from the view before our turn */
+@@ -363,6 +367,13 @@
+         line[strcspn(line, "\r\n")] = '\0';
+         if (is_view(line)) {
+             memcpy(view, line, 65);
++            if (use_opening && decisions < 4) {
++                if (moved) {
++                    char prev[6]; move_to_uci(last, prev);
++                    book_key = opening_extend(book_key, prev);
++                }
++                book_key = opening_extend(book_key, view);
++            }
+             view_at = now_seconds();
+             if (m4 && !m4_observe(m4, line)) {
+                 fprintf(stderr, "mist: m4 lost the protocol phase; GT-CFR from here\n");
+@@ -527,9 +538,21 @@
+                 if (out[i]) guarded[n++] = allowed.moves[i];
+                 else if ((mguard >= 0 && have_mrisk && mrisk[i] > mleast_kept + mguard) || (pguard >= 0 && have_prisk && prisk[i] > pleast_kept + pguard)) {
+                     guarded[n++] = allowed.moves[i]; ++mdropped;
++                    out[i] = 1;
+                     if (getenv("MIST_RISK")) { char u[6]; move_to_uci(allowed.moves[i], u); fprintf(stderr, "mist: material veto %s %.3f (least kept %.3f) share %.3f (least kept %.3f)\n", u, mrisk[i], mleast_kept, have_prisk ? prisk[i] : -1.0, have_prisk ? pleast_kept : -1.0); }
+                 }
+             }
++            /* Preserve the same capture when an alternative keeps the king
++             * covered in every world with no worse one-ply guard estimates.
++             * Only on small complete openings. Skip repeats and promotions. */
++            if (decisions < 5 && !m4 && !rebuilds && !b.overflowed && b.count <= 2000 &&
++                have_prisk && have_qrisk && !gp.avoid_count &&
++                (!getenv("ASTRA_RECAPTURE") || atoi(getenv("ASTRA_RECAPTURE")))) {
++                const int extra = opening_recaptures(&allowed, &b.items[0], out, guarded+n,
++                    krisk, kriskt, qrisk, qriskt, prisk, mrisk);
++                if (extra) fprintf(stderr, "astra: recapture left out %d exposed alternatives\n", extra);
++                n += extra; mdropped += extra;
++            }
+             if (dropped + mdropped > 0 && dropped + mdropped < allowed.count) {
+                 gp.avoid = guarded; gp.avoid_count = n;
+                 if (dropped > 0) fprintf(stderr, "mist: king guard left out %d of %d moves (safest %.3f, sharper %.3f)\n", dropped, allowed.count, least, leastt);
+@@ -568,6 +591,11 @@
+         /* GT-CFR by default (MIST_SEARCH=twoply for the fixed two-ply search) */
+         const int twoply = getenv("MIST_SEARCH") && strcmp(getenv("MIST_SEARCH"), "twoply") == 0;
+         int m4_used = 0;
++        /* After all v41 vetoes. Forced prefixes retain the same private key.
++         * Off-book, ambiguous legality or unsupported actions fall through. */
++        if (!ok && use_opening && !m4 && !twoply && decisions < 4 &&
++            !rebuilds && b.count && !b.overflowed && guard >= 0 && have_prisk && have_qrisk)
++            ok = opening_pick(book_key, book_seed, &allowed, &gp, &r);
+         if (!ok && b.count > 0 && m4 && remaining >= 20) {
+             /* what the guards and the update already spent comes off the budget */
+             const double spent = now_seconds() - view_at - (reported - remaining);

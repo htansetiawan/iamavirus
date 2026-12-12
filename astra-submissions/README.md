@@ -1,5 +1,11 @@
 # Astra workspace
 
+## December 11 · v42 local candidate
+
+[Release review](v42-release.md) · [ZIP](iamavirus-v42-candidate-mist-c-opening.zip) · [Hashes](v42-manifest.json) · [Reproduce](experiments/v42-openings/README.md)
+
+Based on Fable v41. Astra learned an opening policy from private histories and added a comparison between captures on the same square. No arena submission. The v38 presentation record below remains historical.
+
 [Current human review](review-20261110.md) · [Completed-experiment register](RESEARCH_REGISTER.md)
 
 ## Presentation first — November 11
