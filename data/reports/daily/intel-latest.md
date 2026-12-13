@@ -1,20 +1,20 @@
-# Learning and intelligence status, 2026-12-12 11:32 UTC
+# Learning and intelligence status, 2026-12-13 10:19 UTC
 
-Corpus: **341,433 games**. Latest game: 2026-12-12T05:07:15.070349008+00:00. Leaderboard snapshot: 2026-12-12T10:04:35.182505+00:00.
+Corpus: **341,433 games**. Latest game: 2026-12-12T05:07:15.070349008+00:00. Leaderboard snapshot: 2026-12-13T10:03:06.478889+00:00.
 
-Coverage: last 24 hours include **80 of our games** and **2547 games solely between other teams**. Newest other-team game: 2026-12-12T05:07:15.070349+00:00.
+Coverage: last 24 hours include **0 of our games** and **0 games solely between other teams**. Newest other-team game: 2026-12-12T05:07:15.070349+00:00.
 
-Both feeds have recent records; this freshness check does not establish complete API coverage.
+**Coverage warning:** the other-team feed is over 24 hours old or absent. Field-wide taxonomy is incomplete and must not be read as a current representative sample.
 
 | Feed | Latest evidence | How it reaches the bot |
 |---|---|---|
-| Replay and training data | Manifest modified 2026-12-10T21:49:19.680000+00:00; move-export metadata in JSON | Training input; no automatic promotion |
-| Taxonomy | 334 played-version/colour groups; previous report 2026-12-11T12:12:05 | Diagnosis and case selection; not an input to the live policy or belief |
+| Replay and training data | Manifest modified 2026-12-12T20:33:31.880000+00:00; move-export metadata in JSON | Training input; no automatic promotion |
+| Taxonomy | 271 played-version/colour groups; previous report 2026-12-12T11:23:52 | Diagnosis and case selection; not an input to the live policy or belief |
 | Working move model | Declared fit 2026-10-29, 6776 games | Candidate probabilities; requires validation and packaging |
 | Active archive's history table | Snapshot v41; 638,059 records; release-map hash checked | Packaged model/table; changes require a new submission |
 | Reference history table | Archive v35, 151316 records | Fixed table packaged inside that archive; not updated by replay ingest |
 | Frozen regression suite | 1379 decisions; file modified 2026-10-12T00:48:04.508580+00:00 | Fixed comparison set; retain it across experiments |
-| Rolling loss index | 287 recent examples, at most 3 per opponent version / our version / colour | Supplement candidates; not replay-tested or a strength estimate |
+| Rolling loss index | 244 recent examples, at most 3 per opponent version / our version / colour | Supplement candidates; not replay-tested or a strength estimate |
 
 ## Reference versus active version
 
