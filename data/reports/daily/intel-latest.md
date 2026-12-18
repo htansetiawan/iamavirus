@@ -1,6 +1,6 @@
-# Learning and intelligence status, 2026-12-17 10:11 UTC
+# Learning and intelligence status, 2026-12-18 10:04 UTC
 
-Corpus: **341,433 games**. Latest game: 2026-12-12T05:07:15.070349008+00:00. Leaderboard snapshot: 2026-12-17T10:09:36.817041+00:00.
+Corpus: **341,433 games**. Latest game: 2026-12-12T05:07:15.070349008+00:00. Leaderboard snapshot: 2026-12-18T10:02:42.599672+00:00.
 
 Coverage: last 24 hours include **0 of our games** and **0 games solely between other teams**. Newest other-team game: 2026-12-12T05:07:15.070349+00:00.
 
@@ -9,12 +9,12 @@ Coverage: last 24 hours include **0 of our games** and **0 games solely between 
 | Feed | Latest evidence | How it reaches the bot |
 |---|---|---|
 | Replay and training data | Manifest modified 2026-12-13T17:52:23.610000+00:00; move-export metadata in JSON | Training input; no automatic promotion |
-| Taxonomy | 0 played-version/colour groups; previous report 2026-12-16T10:07:57 | Diagnosis and case selection; not an input to the live policy or belief |
+| Taxonomy | 0 played-version/colour groups; previous report 2026-12-17T10:11:09 | Diagnosis and case selection; not an input to the live policy or belief |
 | Working move model | Declared fit 2026-10-29, 6776 games | Candidate probabilities; requires validation and packaging |
 | Active archive's history table | Snapshot v41; 638,059 records; release-map hash checked | Packaged model/table; changes require a new submission |
 | Reference history table | Archive v35, 151316 records | Fixed table packaged inside that archive; not updated by replay ingest |
 | Frozen regression suite | 1379 decisions; file modified 2026-10-12T00:48:04.508580+00:00 | Fixed comparison set; retain it across experiments |
-| Rolling loss index | 98 recent examples, at most 3 per opponent version / our version / colour | Supplement candidates; not replay-tested or a strength estimate |
+| Rolling loss index | 46 recent examples, at most 3 per opponent version / our version / colour | Supplement candidates; not replay-tested or a strength estimate |
 
 ## Reference versus active version
 
