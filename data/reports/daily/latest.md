@@ -1,9 +1,9 @@
-# Arena daily report, 2026-12-18 10:04 UTC
+# Arena daily report, 2026-12-19 10:15 UTC
 
 ## Corpus
 
 - games held: **341433** (341269 dated); created in the last 24 hours: **0** (ours 0)
-- newest game: 2026-12-12T05:07; leaderboard fetched 2026-12-18T10:02
+- newest game: 2026-12-12T05:07; leaderboard fetched 2026-12-19T10:11
 
 | rank | team | rating | active version | games |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@
 
 ## Our results
 
-Last 24 hours: **0-0-0** over 0 games; last 7 days: 36-4-46 (0.44) over 86.
+Last 24 hours: **0-0-0** over 0 games; last 7 days: 0-0-0 over 0.
 
 | our version (24 h) | games | W-D-L (score) |
 |---|---|---|
@@ -32,24 +32,10 @@ Last 24 hours: **0-0-0** over 0 games; last 7 days: 36-4-46 (0.44) over 86.
 
 | teams above us, by their version (7 days) | games | W-D-L (score) |
 |---|---|---|
-| frog v16 | 6 | 1-0-5 (0.17) |
-| Preface v16 | 4 | 2-0-2 (0.50) |
-| ResBot v2 | 4 | 0-0-4 (0.00) |
-| Surprise! v19 | 4 | 0-0-4 (0.00) |
-| RATIRL v7 | 4 | 3-0-1 (0.75) |
-| Farsight v63 | 2 | 0-0-2 (0.00) |
-| Crimson Fog v8 | 2 | 0-0-2 (0.00) |
-| minseok and friends v6 | 2 | 2-0-0 (1.00) |
-| lastMinutefoggies v9 | 2 | 0-0-2 (0.00) |
-| Magnus RLsen v24 | 2 | 0-0-2 (0.00) |
-| Farsight v53 | 2 | 0-0-2 (0.00) |
-| Cranberry Lemon v15 | 2 | 0-0-2 (0.00) |
-| Foggy Fischer v22 | 2 | 0-0-2 (0.00) |
-| Magnus Monte Carlsen v5 | 2 | 0-0-2 (0.00) |
 
 ## Move taxonomy, last 3 days (0 games, all teams)
 
-Rates per 100 moves; in brackets the change since the previous report (2026-12-17T10:11).
+Rates per 100 moves; in brackets the change since the previous report (2026-12-18T10:04).
 
 | team | games | capture_unseen | victim_walked_in | fog_route | king_threat | king_threat_unseen | walk_into_unseen | queen_exposed_unseen | sacrifice | king_leaves_home | king_move | vision_gain |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
