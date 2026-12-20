@@ -1,8 +1,8 @@
-# Arena insights, 2026-12-19 10:18 UTC
+# Arena insights, 2026-12-20 10:10 UTC
 
 Our active version: v41. Window: 7 days (0 games of all teams).
 
-Current leaders at the latest snapshot (2026-12-19 10:11 UTC): Greek Gift, Magnus RLsen, Next, Foggy Fischer, duck, Farsight. Sections 3 and 4 use the fixed 13 October top six (Greek Gift, Knight Vision, Strongly Invisible, Decent Chess Bot, duck, Instructors), kept fixed for comparison over time; not in today's top six: Knight Vision, Strongly Invisible, Decent Chess Bot, Instructors; in today's but not the cohort: Magnus RLsen, Next, Foggy Fischer, Farsight.
+Current leaders at the latest snapshot (2026-12-20 10:09 UTC): Greek Gift, Magnus RLsen, Next, Foggy Fischer, duck, Farsight. Sections 3 and 4 use the fixed 13 October top six (Greek Gift, Knight Vision, Strongly Invisible, Decent Chess Bot, duck, Instructors), kept fixed for comparison over time; not in today's top six: Knight Vision, Strongly Invisible, Decent Chess Bot, Instructors; in today's but not the cohort: Magnus RLsen, Next, Foggy Fischer, Farsight.
 
 ## 1. Opponents' versions in the window, and our score against each
 
