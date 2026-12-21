@@ -1,9 +1,9 @@
-# Arena daily report, 2026-12-20 10:10 UTC
+# Arena daily report, 2026-12-21 10:11 UTC
 
 ## Corpus
 
 - games held: **341433** (341269 dated); created in the last 24 hours: **0** (ours 0)
-- newest game: 2026-12-12T05:07; leaderboard fetched 2026-12-20T10:09
+- newest game: 2026-12-12T05:07; leaderboard fetched 2026-12-21T10:09
 
 | rank | team | rating | active version | games |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Last 24 hours: **0-0-0** over 0 games; last 7 days: 0-0-0 over 0.
 
 ## Move taxonomy, last 3 days (0 games, all teams)
 
-Rates per 100 moves; in brackets the change since the previous report (2026-12-19T10:15).
+Rates per 100 moves; in brackets the change since the previous report (2026-12-20T10:10).
 
 | team | games | capture_unseen | victim_walked_in | fog_route | king_threat | king_threat_unseen | walk_into_unseen | queen_exposed_unseen | sacrifice | king_leaves_home | king_move | vision_gain |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
