@@ -1,0 +1,165 @@
+{
+  "generated": "2026-12-25T10:05:02.757859+00:00",
+  "active_version_from_snapshot": 41,
+  "source_report": "data/reports/daily/2026-12-25.json",
+  "source_report_generated": "2026-12-25T10:04:55",
+  "leaderboard_fetched_at": "2026-12-21T10:09:48.698244+00:00",
+  "corpus_games": 341433,
+  "latest_game_at": "2026-12-12T05:07:15.070349008+00:00",
+  "corpus_coverage": {
+    "latest": {
+      "ours": "2026-12-12T04:19:37.961806+00:00",
+      "other_only": "2026-12-12T05:07:15.070349+00:00"
+    },
+    "last_24h": {
+      "ours": 0,
+      "other_only": 0
+    },
+    "days": {},
+    "other_feed_stale": true,
+    "limitation": "Local archive coverage, not API completeness. A stale other-team feed can bias field taxonomy even when our games are current."
+  },
+  "taxonomy_previous_report": "2026-12-24T10:05:00",
+  "taxonomy_version_colour_groups": 0,
+  "dataset": {
+    "path": "/home/henrytan/git/iamavirus/data/manifests/arena-latest.json",
+    "exists": true,
+    "bytes": 121107,
+    "modified_at": "2026-12-13T17:52:23.610000+00:00",
+    "created_at": "2026-12-13T17:52:23.398123+00:00",
+    "counts": {
+      "test": {
+        "color_black": 33979,
+        "color_white": 33979,
+        "decisions": 2533527,
+        "episodes": 67958,
+        "events": 5067402,
+        "games": 33979.0,
+        "outcome_0-1": 15251.0,
+        "outcome_1-0": 17396.0,
+        "outcome_1/2-1/2": 1332.0,
+        "termination_crash": 16.0,
+        "termination_illegal": 4.0,
+        "termination_normal": 33805.0,
+        "termination_time": 154.0
+      },
+      "train": {
+        "color_black": 271941,
+        "color_white": 271941,
+        "decisions": 20143275,
+        "episodes": 543882,
+        "events": 40289498,
+        "games": 271941.0,
+        "outcome_0-1": 122731.0,
+        "outcome_1-0": 138848.0,
+        "outcome_1/2-1/2": 10362.0,
+        "termination_crash": 337.0,
+        "termination_illegal": 36.0,
+        "termination_normal": 270467.0,
+        "termination_time": 1096.0,
+        "termination_unknown": 5.0
+      },
+      "validation": {
+        "color_black": 35513,
+        "color_white": 35513,
+        "decisions": 2593650,
+        "episodes": 71026,
+        "events": 5187630,
+        "games": 35513.0,
+        "outcome_0-1": 15693.0,
+        "outcome_1-0": 18494.0,
+        "outcome_1/2-1/2": 1326.0,
+        "termination_crash": 16.0,
+        "termination_illegal": 5.0,
+        "termination_normal": 35348.0,
+        "termination_time": 144.0
+      }
+    },
+    "content_sha256": "f2ab52f9e2641fcd70483e86a900cb875c53ec4f5a2f9128954940ba92056ccb"
+  },
+  "move_exports": [
+    {
+      "path": "/home/henrytan/git/iamavirus/data/derived/moves/arena-latest-train.txt",
+      "exists": true,
+      "bytes": 18273562,
+      "modified_at": "2026-12-20T10:11:16.400000+00:00"
+    },
+    {
+      "path": "/home/henrytan/git/iamavirus/data/derived/moves/arena-latest-test.txt",
+      "exists": true,
+      "bytes": 3275945,
+      "modified_at": "2026-12-20T10:11:17.260000+00:00"
+    }
+  ],
+  "working_model": {
+    "path": "/home/henrytan/git/fowsearch-c/src/movemodel_theta.h",
+    "exists": true,
+    "bytes": 16215,
+    "modified_at": "2026-10-29T22:57:37.797179+00:00",
+    "sha256": "ef59a524f8014da0cec28e3c2c6b952417246363ad83d3e1e496dc1970470b83",
+    "declared_fit_date": "2026-10-29",
+    "declared_fit_games": 6776
+  },
+  "reference_archive": {
+    "arena_version": 35,
+    "path": "/home/henrytan/git/iamavirus/fable-submissions/iamavirus-v35-mist-c-v14.zip",
+    "exists": true,
+    "bytes": 82098198,
+    "modified_at": "2026-10-14T01:19:29.832013+00:00",
+    "sha256": "24791ca64a429f5ae931466ce3c1af36c6974e1295203e99a00a991976955b4c",
+    "model": {
+      "member": "src/movemodel.c",
+      "sha256": "fb80064af6f7a2e7cf0b268ae7fc41657b0246c7ac07781968c176cccdf7f89d"
+    },
+    "history": {
+      "records": 151316,
+      "sha256": "5ed8c2b5478d5f019217728a2266b1036ff60e874620b87757c477a4142da4c1"
+    },
+    "matches_active_version_in_report": false
+  },
+  "active_archive": {
+    "arena_version": 41,
+    "registry": "/home/henrytan/git/iamavirus/fable-submissions/README.md",
+    "mapping_verified": true,
+    "provenance": "Repository release map; uploaded bytes are not API-verifiable.",
+    "path": "/home/henrytan/git/iamavirus/fable-submissions/iamavirus-v41-candidate-mist-c-pieceguard.zip",
+    "exists": true,
+    "bytes": 87327486,
+    "modified_at": "2026-12-03T00:15:37.773414+00:00",
+    "sha256": "d8d4c675e40e0701da2260f06be4a29b9ce25fb4803f13372dad54482c397aa3",
+    "model": {
+      "member": "src/movemodel.c",
+      "sha256": "6c01d104941fa911122bcc3db2176037e5014d87c5069da2ebaaf9753e61a2fe"
+    },
+    "history": {
+      "records": 638059,
+      "sha256": "766750ee31fc5c8af327d9ea009959a29a78bc2db5647eefffd77b55a072e9f4"
+    },
+    "expected_sha256_prefix": "d8d4c675e40e"
+  },
+  "frozen_regression_suite": {
+    "path": "/home/henrytan/fable-persist/suite/suite.json",
+    "exists": true,
+    "bytes": 6296047,
+    "modified_at": "2026-10-12T00:48:04.508580+00:00",
+    "sha256": "8379e4b328598fd1c542682bbfd8ee1e320aeba9593434bbc3d644351c223a7f",
+    "decisions": 1379
+  },
+  "rolling_loss_index": [],
+  "policy": {
+    "automatic": [
+      "replays",
+      "training exports",
+      "taxonomy",
+      "insights",
+      "scorecard",
+      "intel status and loss index"
+    ],
+    "candidate_only": [
+      "fit model",
+      "rebuild history table",
+      "build regression supplement"
+    ],
+    "promotion": "Requires measured validation and an explicit versioned release; the report never changes deployed weights."
+  }
+}
