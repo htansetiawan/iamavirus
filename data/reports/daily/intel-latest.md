@@ -1,4 +1,4 @@
-# Learning and intelligence status, 2026-12-25 10:05 UTC
+# Learning and intelligence status, 2026-12-26 10:07 UTC
 
 Corpus: **341,433 games**. Latest game: 2026-12-12T05:07:15.070349008+00:00. Leaderboard snapshot: 2026-12-21T10:09:48.698244+00:00.
 
@@ -9,7 +9,7 @@ Coverage: last 24 hours include **0 of our games** and **0 games solely between 
 | Feed | Latest evidence | How it reaches the bot |
 |---|---|---|
 | Replay and training data | Manifest modified 2026-12-13T17:52:23.610000+00:00; move-export metadata in JSON | Training input; no automatic promotion |
-| Taxonomy | 0 played-version/colour groups; previous report 2026-12-24T10:05:00 | Diagnosis and case selection; not an input to the live policy or belief |
+| Taxonomy | 0 played-version/colour groups; previous report 2026-12-25T10:04:55 | Diagnosis and case selection; not an input to the live policy or belief |
 | Working move model | Declared fit 2026-10-29, 6776 games | Candidate probabilities; requires validation and packaging |
 | Active archive's history table | Snapshot v41; 638,059 records; release-map hash checked | Packaged model/table; changes require a new submission |
 | Reference history table | Archive v35, 151316 records | Fixed table packaged inside that archive; not updated by replay ingest |
