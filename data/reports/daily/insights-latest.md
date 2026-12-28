@@ -1,4 +1,4 @@
-# Arena insights, 2026-12-27 10:00 UTC
+# Arena insights, 2026-12-28 10:03 UTC
 
 Our active version: v41. Window: 7 days (0 games of all teams).
 
