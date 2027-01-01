@@ -1,4 +1,4 @@
-# Arena daily report, 2026-12-31 10:01 UTC
+# Arena daily report, 2027-01-01 10:00 UTC
 
 ## Corpus
 
@@ -35,7 +35,7 @@ Last 24 hours: **0-0-0** over 0 games; last 7 days: 0-0-0 over 0.
 
 ## Move taxonomy, last 3 days (0 games, all teams)
 
-Rates per 100 moves; in brackets the change since the previous report (2026-12-30T10:02).
+Rates per 100 moves; in brackets the change since the previous report (2026-12-31T10:01).
 
 | team | games | capture_unseen | victim_walked_in | fog_route | king_threat | king_threat_unseen | walk_into_unseen | queen_exposed_unseen | sacrifice | king_leaves_home | king_move | vision_gain |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
